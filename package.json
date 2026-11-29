@@ -34,7 +34,7 @@
     "maplibre-gl": "^6.20.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "recharts": "^3.11.2",
+    "recharts": "^3.11.3",
     "svelte": "^5.59.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",

@@ -9,20 +9,34 @@ export const GET: APIRoute = ({ site }) => {
 
   const body = `# ${siteInfo.name}
 
-> ${siteInfo.description} The site has three photo galleries, two blogs (a Tech Blog and a Photo Blog), and a short biography. Content may be cited with attribution; please do not use the images or text to train machine-learning models.
+> ${siteInfo.description}
+
+## Home
+- [Home](${url('/')}): RADEST - Radoslav and Ester, selected posts from tech and hiker blogs.  
 
 ## Galleries
-- [Digital](${url('/')}): digital photographs.
-- [Analog](${url('/analog')}): film photographs.
-- [Calendar](${url('/calendar')}): one photograph per month, each captioned with the month and location.
+- [Photo Gallery](${url('/photo-gallery')}): Selected photos by RADEST and links to other photo collections.
+- [Retro Print](${url('/retro-print')}): Selected old photographs by RADEST.
+- [Calendar](${url('/calendar')}): one slider per year, each captioned with the year and location.
 
 ## Blog
-- [Tech Blog](${url('/blog/tech')}): writing on engineering, edge & cloud systems, and building for the web.
-- [Photo Blog](${url('/blog/hiker')}): field notes on light, places, and the craft of photography.
+- [Tech Blog](${url('/blog/tech')}): Writing on engineering, edge & cloud systems, and building for the web.
+- [Hiker Blog](${url('/blog/hiker')}): Field notes on light, weather, places, and mountaineering.
 
 ## About
-- [About](${url('/about')}): a short biography of ${siteInfo.name}.
+- [About](${url('/about')}): a short story of ${siteInfo.name}.
 - [Contact](${url('/contact')}): ways to follow and reach out.
+
+## Peace Initiative
+- [Peace Initiative](${url('/letter')}): Open letter to the Ukrainian and Russian embassies in Sofia.
+
+## Featured blog posts
+- [The Name of the Mountain Flower](${url('/blog/tech/the-name-of-the-mountain-flower')}): Semantic logic, semiotic meaning and their dissociation.
+- [EACOP: How Can Development and Environmental Responsibility Go Hand in Hand?](${url('/blog/hiker/eacop')}): About the East African Crude Oil Pipeline.
+- [Your AI Agent is Not Going to Steal Your Job. Politicians Will, By Keeping You Scared of It](${url('/blog/tech/ai-for-well-being')}): For AI from a positive perspective.
+- [The Snows of Kilimanjaro: A Schoolboy Dream at 5,895 Meters](${url('/blog/hiker/the-snows-of-kilimanjaro/')}): From Réunion’s volcanic ridges, through Mayotte’s forests, to the glacier at Kilimanjaro Peak, 5,895 m.
+- [Between Climate Dystopia and Climate Denial](${url('/blog/hiker/between-climate-dystopia-and-climate-denial')}): An article about the two ideological extremes that reinforce each other.
+- [The mountain is her office](${url('/blog/hiker/my-office/')}): A brief story about Ester, a Kilimanjaro mountain guide.
 
 ## Elsewhere
 - Instagram: ${social.instagram}

@@ -6,6 +6,11 @@ import { site, social } from '../config';
 
 const base = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
 
+interface Props {
+  extra?: Record<string, any> | Record<string, any>[];
+}
+const { extra } = Astro.props;
+
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -22,10 +27,12 @@ const graph = {
       '@type': 'Person',
       '@id': `${base}/#person`,
       name: site.name,
+      alternativeName: site.alternativeName,
       url: `${base}/`,
-      jobTitle: 'Photographer',
+      jobTitle: 'Developer',
       sameAs: [social.instagram, social.linkedin, social.github],
     },
+    ...(extra ? (Array.isArray(extra) ? extra : [extra]) : []),
   ],
 };
 ---

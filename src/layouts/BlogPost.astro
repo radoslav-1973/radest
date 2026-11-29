@@ -32,9 +32,23 @@ const {
 const fmt = (d: Date) =>
   new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 const iso = (d: Date) => new Date(d).toISOString().slice(0, 10);
+
+const canonicalUrl = `https://radest.top${Astro.url.pathname}`;
+const blogSchema = {
+  '@type': 'BlogPosting',
+  '@id': `${canonicalUrl}#article`,
+  headline: title,
+  description: description,
+  url: canonicalUrl,
+  datePublished: iso(pubDate),
+  dateModified: updatedDate ? iso(updatedDate) : iso(pubDate),
+  author: { '@id': `https://radest.top/#person` },
+  isPartOf: { '@id': `https://radest.top/#website` },
+  keywords: tags.join(", ")
+};
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} schema={blogSchema}>
   <article class="post page">
     <p class="post__eyebrow"><a href={section.href}>{section.label}</a></p>
     <h1 class="post__title">{title}</h1>

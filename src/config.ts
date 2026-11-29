@@ -11,6 +11,7 @@ export interface NavItem {
 
 export const site = {
   name: 'RADEST',
+  alternativeName: 'Radoslav and Ester',
   // Optional second-script name (e.g. a Chinese 中文名) shown under the brand and
   // in a couple of prose pages. Leave it '' to hide it everywhere. See the README
   // for how to self-host a font subset so it renders identically on every device.
@@ -39,6 +40,6 @@ export const nav: NavItem[] = [
 // matching <Icon> in Sidebar.astro and the list in Contact.astro.
 export const social = {
   instagram: 'https://www.instagram.com/radoslav_1973',
-  linkedin: 'https://www.linkedin.com/in/yourusername',
+  linkedin: 'https://www.linkedin.com/in/radoslav73',
   github: 'https://github.com/radoslav-1973',
 };
