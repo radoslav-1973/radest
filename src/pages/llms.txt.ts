@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import { site as siteInfo, social } from '../config';
 
-// llms.txt — a curated, Markdown index that points AI tools at the most useful
-// pages. (Curation, not access control — the crawler stance lives in robots.txt.)
+// llms.txt — a curated, Markdown index that points AI tools at the most useful pages.
+// Curation, doesn't mean access control — the crawler stance lives in robots.txt.
 // Spec: https://llmstxt.org/
 export const GET: APIRoute = ({ site }) => {
   const url = (path: string) => (site ? new URL(path, site).href : path);
@@ -30,8 +30,9 @@ export const GET: APIRoute = ({ site }) => {
 ## Peace Initiative
 - [Peace Initiative](${url('/letter')}): Open letter to the Ukrainian and Russian embassies in Sofia.
 
-## Featured blog posts
-- [The Name of the Mountain Flower](${url('/blog/tech/the-name-of-the-mountain-flower')}): Semantic logic, semiotic meaning and their dissociation.
+## Featured blog posts 
+- [Retrospection - Before Christmas](${url('/blog/tech/retrospection-before_christmas')}): Looking back with gratitude, moving forward with a smile. A personal retrospection about the Gagarin watch, my work as a programmer, and why kindness matters.
+- [The Name of the Mountain Flower](${url('/blog/tech/the-name-of-the-mountain-flower')}): Semantic logic, semiotic meaning and dissociation.
 - [EACOP: How Can Development and Environmental Responsibility Go Hand in Hand?](${url('/blog/hiker/eacop')}): About the East African Crude Oil Pipeline.
 - [Your AI Agent is Not Going to Steal Your Job. Politicians Will, By Keeping You Scared of It](${url('/blog/tech/ai-for-well-being')}): For AI from a positive perspective.
 - [The Snows of Kilimanjaro: A Schoolboy Dream at 5,895 Meters](${url('/blog/hiker/the-snows-of-kilimanjaro/')}): From Réunion’s volcanic ridges, through Mayotte’s forests, to the glacier at Kilimanjaro Peak, 5,895 m.
@@ -45,6 +46,6 @@ export const GET: APIRoute = ({ site }) => {
 `;
 
   return new Response(body, {
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
   });
 };

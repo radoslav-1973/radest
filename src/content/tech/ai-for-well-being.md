@@ -58,4 +58,6 @@ Your choice!
 
 What's the first boring task you'd give to your Sherpa? Write it in the comments. The most boring one wins a cap of tea from me on the next climb.
 
+Read also [The Name of the Mountain Flower](/blog/tech/the-name-of-the-mountain-flower) – an article on semantics and semiotics.
+
 [Radoslav](mailto:radoslav@radest.top)

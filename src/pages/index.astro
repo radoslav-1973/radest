@@ -9,14 +9,14 @@ const sectionBase: Record<string, string> = {
   hiker: "/blog/hiker",
 };
 
-const title = "Featured posts";
-const description = "Selected posts from both blogs.";
+const title = "Selected Posts";
+const subtitle = "Ester & Radoslav's choice from both blogs";
 ---
 
-<Layout {title} {description}>
+<Layout title={title} description={subtitle}>
   <header class="blog-head">
     <h1 class="page__title">{title}</h1>
-    <p class="blog-head__sub">{description}</p>
+    <p class="blog-head__sub">{subtitle}</p>
   </header>
 
   <ul class="post-list">
