@@ -19,14 +19,14 @@ const facts = [
         country: "Bulgaria",
     },  
 ];
+
+const title="About";
+const description=`We are ${site.name} — Ester & Radoslav, mountaineers and developers. About travel, mountains, archaeology, caves, canoeing and smart balance between civilization and wild nature.`
 ---
 
-<Layout
-    title="About"
-    description={`About ${site.name} — Mountaineering and Technology.`}
->
+<Layout {title} {description}>
     <article class="page prose">
-        <h1 class="page__title">About</h1>
+        <h1 class="page__title">{title}</h1>
 
         <p class="lede">
             We are {site.name} — mountaineers and developers, as well as the people

@@ -2,10 +2,14 @@
 import Layout from "../layouts/Layout.astro";
 import PublicPhotoGallery from "../components/PublicPhotoGallery.astro";
 import { photos } from "../data/retro-photos";
+
+const title="Retro Print";
+const description="Collection of old photography";
 ---
 
-<Layout title="Retro Print" description="Old photography.">
-    <h1 class="page__title">Retro Photographs</h1>
+<Layout {title} {description}>
+    <h1 class="page__title">{title}</h1>
+    <h2 class="gallery-label">{description}</h2>
     <PublicPhotoGallery photos={photos} />
 </Layout>
 

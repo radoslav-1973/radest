@@ -15,14 +15,14 @@ const facts = [
         country: "Bulgaria",
     },  
 ];
+
+const title="Peace Initiative";
+const description="Open letter for peace and dialogue from Radoslav Ganev and Ester Massawe to the Embassies of Ukraine and Russia and Bulgaria's Ministry of Foreign Affairs.";
 ---
 
-<Layout
-    title="Open Letter for Peace"
-    description="Open letter for peace and dialogue from Radoslav Ganev and Ester Massawe to the Embassies of Ukraine and Russia and Bulgaria's Ministry of Foreign Affairs."
->
+<Layout {title} {description}>
     <article class="page prose">
-        <h1 class="page__title">Open Letter for Peace</h1>
+        <h1 class="page__title">{title}</h1>
 
         <p class="lede">
             <i>This is a personal, non-political initiative.<br /> Together with my 

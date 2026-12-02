@@ -3,10 +3,15 @@ import Layout from "../layouts/Layout.astro";
 import PhotoSlider from "../components/PhotoSlider.astro";
 import { photos } from "../data/arusha-slider";
 //import Calendar from "../components/Calendar.astro";
+
+const title="Calendar";
+const description="Photo sliders by year — mountains, archaeological sites, art galleries and other travel moments from our adventures.";
+const subtitle="Photo sliders by year";
 ---
 
-<Layout title="Calendar" description="A photograph a month.">
-    <h1 class="page__title">Calendar</h1>
+<Layout {title} {description} >
+    <h1 class="page__title">{title}</h1>
+    <h2 class="gallery-label">{subtitle}</h2>
     <PhotoSlider photos={photos} />
     <!-- <Calendar /> -->
 </Layout>

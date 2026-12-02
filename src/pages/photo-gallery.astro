@@ -4,9 +4,12 @@ import Globe from "../components/Globe.svelte";
 import { photos } from "../data/favorite-photos";
 import PublicPhotoGallery from "../components/PublicPhotoGallery.astro";
 import GalleryFallbackLinks from "../components/GalleryFallbackLinks.svelte";
+
+const title = "Photo Gallery";
+const description = "Favorite photos and photo collections you can explore by place on the interactive map.";
 ---
 
-<Layout title="Photo Gallery" description="A collection of photos">
+<Layout {title} {description}>
 <div class="mx-auto max-w-5xl px-4">
 	<h1 class="page__title">Photo Gallery</h1>
 	<h2 class="gallery-label">Browse the photo collections</h2>
@@ -14,8 +17,8 @@ import GalleryFallbackLinks from "../components/GalleryFallbackLinks.svelte";
 	<h3 class="gallery-label">Favorite Photos</h3>
         <PublicPhotoGallery photos={photos} />
 	<h4 class="gallery-label mt-16!">
-	    Explore the map and select a label to open photographs from that place.<br />
-	    Use + and - or ☝️ and ✌️ for zoom.
+	    Explore the map<br />
+	    Zoom: + or -, ☝️ or ✌️
 	</h4>
     	<Globe client:visible />
 </div>
