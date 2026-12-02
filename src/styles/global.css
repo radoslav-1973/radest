@@ -749,7 +749,7 @@ a {
   max-width: var(--read);
   margin-inline: auto;
   margin-bottom: 2.4rem;
-  text-align: center
+  text-align: center;
 }
 
 .blog-head__sub {

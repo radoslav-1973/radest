@@ -12,7 +12,7 @@ I have also always seen myself first and foremost not as an aviation engineer, b
 
 Regarding the gift itself, I would have appreciated a simple thank you or its return. I believe we can remain polite and respectful to each other even when we do not share the same views.
 
-I have always chosen to respond to criticism with a smile. In that spirit, I openly share that in 2023 in La Réunion ([France d'outre-mer](https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/atlas-de-la-france/le-territoire-de-la-france/)), I joined a Pride parade at the request of my roommate, to cheer on her best friend. It was a gesture of friendship and support, and I would do it again.
+I have always chosen to respond to criticism with a smile. In that spirit, I openly share that in 2023 in La Réunion ([France d'outre-mer](https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/atlas-de-la-france/le-territoire-de-la-france/)), I joined a pride parade at the request of my roommate, to cheer on her best friend. It was a gesture of friendship and support, and I would do it again.
 
 I wish everyone a warm and peaceful holiday season, and a happy Christmas and New Year.
 
