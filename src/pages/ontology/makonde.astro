@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makonde Ontology - Anwalindembo | w3id.org/radest/makonde</title>
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+</head>
+<body class="w3-light-grey">
+<div class="w3-content w3-white" style="max-width:800px">
+  <header class="w3-container w3-black w3-padding-32">
+    <h1>Makonde Ontology</h1>
+    <p>Permanent ID: <code>https://w3id.org/radest/makonde#</code><br>
+    Canonical: <code>https://radest.top/ontology/makonde</code><br>
+    Author: Radoslav Ganev, Sofia — Tanzania field notes, Arusha</p>
+  </header>
+  <div class="w3-container w3-padding-32">
+    <p>This is an illustrative OWL ontology for Makonde mask culture. It is not an authoritative ethnographic source, it is a demonstration that Description Logic can express ritual meaning that schema.org cannot.</p>
+
+    <h2>Classes</h2>
+    <ul class="w3-ul w3-bordered">
+      <li><b>makonde:Anwalindembo</b> — Full body mask representing a pregnant stomach</li>
+      <li><b>makonde:MaleDancer</b> — The performer who wears the mask</li>
+      <li><b>makonde:PregnantStomach</b> — The represented body</li>
+      <li><b>makonde:InitiationRitual</b> — Ritual for young women into adulthood</li>
+      <li><b>makonde:FertilityOfField</b> / <b>makonde:FertilityOfWoman</b></li>
+      <li><b>makonde:AgonyOfChildbirth</b></li>
+    </ul>
+
+    <h2>Object Properties</h2>
+    <ul class="w3-ul w3-bordered">
+      <li><b>makonde:is</b> — identity / representation</li>
+      <li><b>makonde:wornBy</b></li>
+      <li><b>makonde:during</b></li>
+      <li><b>makonde:ensures</b></li>
+      <li><b>makonde:dramatizes</b> / <b>makonde:celebrates</b></li>
+    </ul>
+
+    <h2>OWL — Turtle</h2>
+    <pre class="w3-code">
+@prefix makonde: &lt;https://w3id.org/radest/makonde#&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+makonde:Anwalindembo a owl:Class ;
+    makonde:is makonde:PregnantStomach ;
+    makonde:wornBy makonde:MaleDancer ;
+    makonde:during makonde:InitiationRitual .
+
+makonde:InitiationRitual a owl:Class ;
+    makonde:ensures makonde:FertilityOfField ;
+    makonde:ensures makonde:FertilityOfWoman ;
+    makonde:dramatizes makonde:AgonyOfChildbirth ;
+    makonde:celebrates makonde:InitiationOfYoungWomenIntoAdulthood .
+    </pre>
+
+    <p class="w3-small w3-opacity">License: CC BY 4.0 — Please cite: Ganev, R. (2026) Makonde Ontology, w3id.org/radest/makonde</p>
+  </div>
+</div>
+</body>
+</html>

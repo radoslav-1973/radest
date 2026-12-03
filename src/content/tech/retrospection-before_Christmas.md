@@ -2,7 +2,6 @@
 title: 'Retrospection - Before Christmas'
 description: 'Looking back with gratitude, moving forward with a smile. A personal retrospection about the Gagarin watch, my work as a programmer, and why kindness matters.'
 pubDate: 2026-12-01
-featured: true
 tags: ['engineer', 'watch', 'pride', 'Christmas']
 ---
 
