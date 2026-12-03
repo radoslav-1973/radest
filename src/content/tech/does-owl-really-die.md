@@ -10,7 +10,7 @@ tags: ['OWL', 'schema.org', 'WEB', 'semantic']
 
 As a student of AI, my dream was the Semantic Web.
 
-Tim Berners-Lee — not just a developer, but a physicist from CERN — invented the Web to share physics papers. Then he had a bigger dream: a web where machines understand meaning.
+Tim Berners-Lee — not just a developer, but a physicist from [CERN](https://home.cern/) — invented the Web to share physics papers. Then he had a bigger dream: a web where machines understand meaning.
 
 The stack was: **RDF** for triples, **RDFS** for vocabularies, and **OWL** — Web Ontology Language — for real reasoning.
 
@@ -36,7 +36,7 @@ Instead of perfect semantics, Google said "We will guess meaning with machine le
 
 ### 3. Proof 1: The Senufo Bird — Porpianong
 
-Let's try to put the following description of Côte d'Ivoire Porpianong to schema.org:
+Let's try to put the following description of Côte d'Ivoire [Porpianong](/calendar) to schema.org:
 
 > Like many other indigenous populations of that region, the Senufo believe in spirits that exist in different elements of nature. In other words, that all plants, animals, water, etc., are alive with spiritual energy.The Porpianong are the most important Nature Spirit to the Senufo - as they are reflected in their creation story. In which, the Porpianong flies over all the land, dropping and spreading the seeds of life. Of all the Nature Spirits, its image is the most sacred and referenced in their artwork.
 
@@ -93,23 +93,30 @@ makonde:InitiationRitual a owl:Class ;
 
 ### The Final Proof — schemaorg.owl Itself
 
-Today, the creators of schema.org themselves publish an experimental file:
+Today, the creators of [schema.org](https://schema.org/) themselves publish an experimental file:
 
-> An experimental feature, an OWL definition file schemaorg.owl is available. It includes the core and all current extensions to the vocabulary. The structure of the file differs... in that schema:domainIncludes and schema:rangeIncludes values are converted into rdfs:domain and rdfs:range values using owl:unionOf... This file has been made available to enable the representation of the vocabulary in some OWL-based modeling tools. The mapping into OWL is an approximation, and should not be considered an authoritative definition for Schema.org's terms.
+> An experimental feature, an OWL definition file [schemaorg.owl](https://schema.org/docs/developers.html) is available. It includes the core and all current extensions to the vocabulary. The structure of the file differs... in that schema:domainIncludes and schema:rangeIncludes values are converted into rdfs:domain and rdfs:range values using owl:unionOf... This file has been made available to enable the representation of the vocabulary in some OWL-based modeling tools. The mapping into OWL is an approximation, and should not be considered an authoritative definition for Schema.org's terms.
 
 Translation: Even the light version needs OWL to be modeled. They must use owl:unionOf — real Description Logic — to capture multiplicity. And they must call it "approximation" and "not authoritative" because if OWL took schema.org seriously, it would find it logically inconsistent.
 
-### Conclusion
+### Conclusion: Schema.org is a great tool for sellers who want to offer masks
 
-OWL didn't die. It was too powerful for things like products, so we put it in a drawer.
+OWL didn't die. It was too powerful for things like products, so we put it in a drawer. It is waiting in the basement of schema.org, as an experimental file. It is waiting for descriptions that actually need power. Like Senufo cosmology. Like Makonde ritual. The Semantic Web was never about e-commerce. It was about making a web where a physicist from CERN, a Senufo elder and a Makonde dancer can all be understood by a machine without losing their meaning.
 
-It is waiting in the basement of schema.org, as an experimental file. It is waiting for descriptions that actually need power. Like Senufo cosmology. Like Makonde ritual.
+That is why I built two ontologies. Not to be academic. To be true to what I saw.
 
-The Semantic Web was never about e-commerce. It was about making a web where a physicist from CERN, a Senufo elder and a Makonde dancer can all be understood by a machine without losing their meaning.
+Full ontologies:<br />
+Senufo: https://radest.top/ontology/senufo <br />
+Makonde: https://radest.top/ontology/makonde <br />
 
+Permanent IDs (PR #7401 — under review):<br />
+https://w3id.org/radest/senufo <br />
+https://w3id.org/radest/makonde
+
+[Radoslav](mailto:radoslav@radest.top)
 
 Read also [The Name of the Mountain Flower](/blog/tech/the-name-of-the-mountain-flower) – an article on semantics and semiotics.
 
-[Radoslav](mailto:radoslav@radest.top)
+
 
 
