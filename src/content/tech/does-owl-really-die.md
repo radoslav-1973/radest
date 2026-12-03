@@ -99,13 +99,11 @@ Today, the creators of schema.org themselves publish an experimental file:
 
 Translation: Even the light version needs OWL to be modeled. They must use owl:unionOf — real Description Logic — to capture multiplicity. And they must call it "approximation" and "not authoritative" because if OWL took schema.org seriously, it would find it logically inconsistent.
 
-It was waiting in the basement of schema.org, as an experimental file.
-
 ### Conclusion
 
 OWL didn't die. It was too powerful for things like products, so we put it in a drawer.
 
-It was waiting in the basement of schema.org, as an experimental file. It is waiting for descriptions that actually need power. Like Senufo cosmology. Like Makonde ritual.
+It is waiting in the basement of schema.org, as an experimental file. It is waiting for descriptions that actually need power. Like Senufo cosmology. Like Makonde ritual.
 
 The Semantic Web was never about e-commerce. It was about making a web where a physicist from CERN, a Senufo elder and a Makonde dancer can all be understood by a machine without losing their meaning.
 
