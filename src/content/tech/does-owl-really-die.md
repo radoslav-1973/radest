@@ -60,7 +60,8 @@ It is not true because the Senufo Bird is not a Bird. It is not an animal. It is
 
 OWL can say the truth:
 
-```OWL
+```text
+# Web Ontology Language
 @prefix senufo: <https://radest.top/ontology/senufo#> .
 senufo:Porpianong a owl:Class ;
     rdfs:subClassOf senufo:NatureSpirit ;
@@ -71,9 +72,10 @@ senufo:Porpianong a owl:Class ;
 
 ### Proof 2: The Makonde Mask — Anwalindembo
 
-> "A typical Tanzanian mask. One character that is often represented in the masks of Makonde people is a pregnant female. A male dancer will wear a full body mask, called the Anwalindembo, representing a pregnant stomach. During a performance with these masks the dancer dramatizes the agonies of children. The dance not only celebrates the initiation of young women into adulthood, it also is performed to ensure the fertility of both the fields and the women within the community." — Tanzania
+> A typical Tanzanian mask. One character that is often represented in the masks of Makonde people is a pregnant female. A male dancer will wear a full body mask, called the Anwalindembo, representing a pregnant stomach. During a performance with these masks the dancer dramatizes the agonies of children. The dance not only celebrates the initiation of young women into adulthood, it also is performed to ensure the fertility of both the fields and the women within the community.
 
-```OWL
+```text
+# Web Ontology Language
 @prefix makonde: <https://radest.top/ontology/makonde#> .
 makonde:Anwalindembo a owl:Class ;
     makonde:is makonde:PregnantStomach ;
@@ -110,12 +112,13 @@ Senufo: https://radest.top/ontology/senufo <br />
 Makonde: https://radest.top/ontology/makonde <br />
 
 Permanent IDs (PR #7401 — under review):<br />
-https://w3id.org/radest/senufo <br />
-https://w3id.org/radest/makonde
+https://w3id.org/radest-senufo <br />
+https://w3id.org/radest-makonde
 
-[Radoslav](mailto:radoslav@radest.top)
 
 Read also [The Name of the Mountain Flower](/blog/tech/the-name-of-the-mountain-flower) – an article on semantics and semiotics.
+
+See also [Cultural Diversity in Tanzania](/blog/hiker/cultural-diversity) – a short story on tribes, temples, and songs
 
 
 

@@ -765,6 +765,35 @@ a {
   max-width: var(--read);
 }
 
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.5rem auto 0;
+  padding: 1rem 0 0;
+  max-width: var(--read);
+  border-top: 1px solid var(--line, rgba(0,0,0,0.1));
+}
+
+.pagination a {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line, rgba(0,0,0,0.15));
+  border-radius: 999px;
+}
+
+.pagination a:hover {
+  background: rgba(128, 128, 128, 0.15);
+  color: inherit;
+}
+
+.pagination span {
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+
 .post-card {
   padding: 1.8rem 0;
   border-top: 1px solid var(--line);

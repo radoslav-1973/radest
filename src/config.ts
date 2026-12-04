@@ -35,6 +35,9 @@ export const nav: NavItem[] = [
   { label: 'License', href: '/license' },
 ];
 
+// Number of posts per page
+export const POSTS_NUMBER = 4;
+
 // Social / external links shown in the sidebar and on the contact page. Replace
 // the placeholders with your own. If you drop or add one, also update the
 // matching <Icon> in Sidebar.astro and the list in Contact.astro.

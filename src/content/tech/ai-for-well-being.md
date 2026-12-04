@@ -60,4 +60,4 @@ What's the first boring task you'd give to your Sherpa? Write it in the comments
 
 Read also [The Name of the Mountain Flower](/blog/tech/the-name-of-the-mountain-flower) – an article on semantics and semiotics.
 
-[Radoslav](mailto:radoslav@radest.top)
+Read also [Does OWL Really Die](/blog/tech/does-owl-really-die) – an article on semantic web.

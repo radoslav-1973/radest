@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import type { Page } from "astro";
+import { POSTS_NUMBER } from "../../../../config";
+import Layout from "../../../../layouts/Layout.astro";
+import PostCard from "../../../../components/PostCard.astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = (
+    await getCollection("hiker", ({ data }) =>
+      import.meta.env.PROD ? !data.draft : true,
+    )
+  ).sort((a, b) => {
+    const dateA = new Date(a.data.updatedDate ?? a.data.pubDate).valueOf();
+    const dateB = new Date(b.data.updatedDate ?? b.data.pubDate).valueOf();
+    return dateB - dateA;
+  });
+
+  return paginate(posts, { pageSize: POSTS_NUMBER });
+}) satisfies import("astro").GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<CollectionEntry<"hiker">> };
+const current = page.currentPage;
+
+if (current === 1) {
+  return Astro.redirect("/blog/hiker/");
+}
+---
+
+<Layout
+  title="Hiker Blog"
+  description="Field notes on light, weather, and mountaineering."
+>
+    <header class="blog-head">
+        <h1 class="page__title">Hiker Blog</h1>
+        <p class="blog-head__sub">
+            Field notes on light, weather, and mountaineering.
+        </p> 
+    </header>
+    
+    <ul class="post-list">
+    	{page.data.map((p) => <PostCard post={p} base="/blog/hiker" />)}
+    </ul>
+
+  <nav class="pagination">
+    {page.url.prev ? <a href={page.url.prev.replace("/page/1", "")}>← Newer</a> : <span></span>}
+    <span>{page.currentPage} / {page.lastPage}</span>
+    {page.url.next && <a href={page.url.next}>Older →</a>}
+  </nav>
+</Layout>

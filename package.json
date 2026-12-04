@@ -31,11 +31,11 @@
     "astro-leaflet": "^1.12.0",
     "fuse.js": "^7.5.0",
     "lucide-svelte": "^1.0.1",
-    "maplibre-gl": "^6.20.0",
+    "maplibre-gl": "^6.21.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.3",
-    "svelte": "^5.60.0",
+    "svelte": "^5.60.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
     "zod": "^4.6.7"

@@ -1,18 +1,19 @@
 ---
+import { getCollection } from "astro:content";
+import { POSTS_NUMBER } from "../../../config";
 import Layout from "../../../layouts/Layout.astro";
 import PostCard from "../../../components/PostCard.astro";
 import MountainChat from "../../../components/MountainChat.astro";
-import { getCollection } from "astro:content";
-const posts = (
-    await getCollection("hiker", ({ data }) =>
-        import.meta.env.PROD ? !data.draft : true,
-    )
-).sort((a, b) => +new Date(b.data.pubDate) - +new Date(a.data.pubDate));
+
+const all = await getCollection("hiker", ({ data }) => import.meta.env.PROD ? !data.draft : true);
+const sorted = all.sort((a,b) => new Date(b.data.updatedDate ?? b.data.pubDate).valueOf() - new Date(a.data.updatedDate ?? a.data.pubDate).valueOf());
+const pagePosts = sorted.slice(0, POSTS_NUMBER);
+const totalPages = Math.ceil(sorted.length / POSTS_NUMBER);
 ---
 
 <Layout
-    title="Hiker Blog"
-    description="Field notes on light, weather, and mountaineering."
+  title="Hiker Blog"
+  description="Field notes on light, weather, and mountaineering."
 >
     <header class="blog-head">
         <h1 class="page__title">Hiker Blog</h1>
@@ -22,14 +23,13 @@ const posts = (
         <br />
     	<MountainChat /> 
     </header>
-
-    {posts.length === 0 ? (
-        <p class="empty">Please wait patiently for the first post.</p>
-    ) : (
-        <ul class="post-list">
-            {posts.map((post) => (
-                <PostCard post={post} base="/blog/hiker" />
-            ))}
-        </ul>
-    )}
+    
+    <ul class="post-list">
+    	{pagePosts.map(p => <PostCard post={p} base="/blog/hiker" />)}
+    </ul>
+    <nav class="pagination">
+    	<span></span>
+    	<span>1 / {totalPages}</span>
+    	{totalPages > 1 && <a href="/blog/hiker/page/2/">Older →</a>}
+    </nav>
 </Layout>
