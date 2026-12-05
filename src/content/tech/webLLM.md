@@ -2,6 +2,7 @@
 title: 'WebLLM as a local, privacy first option'
 description: 'Some practical ideas on how to optimise the use of WebLLM'
 pubDate: 2026-10-17
+updatedDate: 2026-12-05
 tags: ['LLM', 'MLC', 'AI', 'knowledgebase', 'JSON']
 ---
 
@@ -212,11 +213,35 @@ A robust WebLLM application can be organized in four layers:
 
 This design turns WebLLM from a novelty into a useful local assistant: the LLM handles natural-language understanding and synthesis, while JSON rules supply authoritative project knowledge and guardrails. The result is private, extensible, and much easier to audit than relying on a model alone.
 
+## Benchmark
+
+GSM8K contains short narrative problems that require models to decompose the prompt, carry out intermediate calculations, and produce a final numeric answer. The tasks are intentionally simple for humans but challenging for models that lack scratchpad reasoning or accurate arithmetic.
+
+| Model | Download | Official GSM8K* | In-browser (WebLLM, quantized) |
+| :--- | :--- | :--- | :--- |
+| Llama 3.2 1B | ~800MB | 44% | ~39% |
+| Phi 3.5 Mini 3.8B | ~2GB | 86% | ~82% |
+| Qwen2.5-1.5B | ~1GB | 66% | ~61% |
+
+\* Official GSM8K or BF16 on data-center GPU, 5-shot CoT, via lm-eval-harness. 
+In-browser (WebLLM), 4-bit quantized (Q4), 0-shot, on phone/laptop GPU.
+
+**Why the drop?** Quantization. When the model is squeezed to fit in a browser, we lose 5-10%.
+
 ## Conclusion
 
 WebLLM is best understood as a **local, privacy-first LLM runtime**, not a replacement for large cloud models. It shines for compact assistants, documentation chatbots, offline tools, and privacy-sensitive workflows—especially when paired with small models such as Qwen, Phi, Gemma, or Llama variants. Its main limitations are hardware dependence, browser fragmentation, and the quality ceiling of small quantized models.
 
 The strongest architecture is hybrid: let WebLLM run locally when WebGPU is available, use JSON knowledge rules for domain accuracy, validate outputs with schemas, and fall back to a server model only when the device cannot handle local inference. That preserves privacy and offline capability without sacrificing reliability.
+
+And yes, Llama is not good at math, but it is linguist, it is created to talk beautifully. 
+JSON knowledge base also doesn't do math. JSON does expert advice — and expert advice must be 100% correct, every time.
+
+And yes, on GSM8K the big models gets up to 99%. But they cheat a little — they run Python plus thinking tokens in the background. It's like a student who is allowed to use a calculator during the exam, and can check his homework twice.
+
+Llama 3.2 1B is not good at math, but it is a linguist — it was created to talk beautifully.
+
+JSON rule knowledge doesn't do math either. It does expert advice — and expert advice must be 100% correct, every time.
 
 ## Postscript
 In the next post, I will show how to precisely evaluate the GPU in order to automatically select a relevant model corresponding to the hardware capabilities.
@@ -227,3 +252,6 @@ WEB Large Language Models [WebLLM](https://webllm.io/docs/concepts/architecture/
 Best AI Models for WebLLM [Sourceforge](https://sourceforge.net/software/ai-models/integrates-with-webllm/)<br />
 Appwrite [Blog](https://webllm.io/docs/concepts/architecture/)<br />
 Pinggy [Blog](https://pinggy.io/blog/run_llm_in_browser_webgpu/)<br />
+Epoch AI [GSM8K](https://epoch.ai/benchmarks/gsm8k?view=graph&tab=release-date)<br />
+Mountain Adviser [RADEST](/mountain-adviser)
+
