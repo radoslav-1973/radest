@@ -234,14 +234,11 @@ WebLLM is best understood as a **local, privacy-first LLM runtime**, not a repla
 
 The strongest architecture is hybrid: let WebLLM run locally when WebGPU is available, use JSON knowledge rules for domain accuracy, validate outputs with schemas, and fall back to a server model only when the device cannot handle local inference. That preserves privacy and offline capability without sacrificing reliability.
 
-And yes, Llama is not good at math, but it is linguist, it is created to talk beautifully. 
-JSON knowledge base also doesn't do math. JSON does expert advice — and expert advice must be 100% correct, every time.
-
 And yes, on GSM8K the big models gets up to 99%. But they cheat a little — they run Python plus thinking tokens in the background. It's like a student who is allowed to use a calculator during the exam, and can check his homework twice.
 
 Llama 3.2 1B is not good at math, but it is a linguist — it was created to talk beautifully.
 
-JSON rule knowledge doesn't do math either. It does expert advice — and expert advice must be 100% correct, every time.
+JSON rule knowledge doesn't do math either. It gives expert advice — and expert advice must be 100% correct, every time.
 
 ## Postscript
 In the next post, I will show how to precisely evaluate the GPU in order to automatically select a relevant model corresponding to the hardware capabilities.
