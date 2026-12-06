@@ -2,6 +2,7 @@
 title: 'Does OWL Really Die?'
 description: 'Why the most powerful language on the Web only seems dead and how a Senufo Bird, and a Makonde Mask prove it is alive.'
 pubDate: 2026-12-03
+updatedDate: 2026-12-06
 featured: true
 tags: ['OWL', 'schema.org', 'WEB', 'semantic']
 ---
@@ -115,6 +116,34 @@ Permanent IDs (PR #7401 — under review):<br />
 https://w3id.org/radest-senufo <br />
 https://w3id.org/radest-makonde
 
+### Post Script — December 6, 2026
+
+In my view, the file schemaorg.owl will probably stay experimental for a long time and keep being regenerated automatically with each release, but it is unlikely to become authoritative.
+
+Making the file normative would force Schema.org to commit to formal semantics, which would conflict with its loose, pragmatic design.
+
+If we need richer semantics, the practical route is to build our own layer. That could be an OWL or SHACL profile that imports or aligns with Schema.org, rather than waiting for the official file to improve.
+
+That is the fair reading in 2026: OWL is repositioned, not replaced.
+
+- Property graphs for storage and traversal
+- SHACL for validation / integrity
+- OWL EL where formal reasoning matters — classification, consistency checking, and large biomedical ontologies like [Gene Ontology](https://geneontology.org/) and [SNOMED CT](https://www.snomed.org/what-is-snomed-ct), library science, and enterprise knowledge representation.
+
+Only the idea of a "universal ontology web language" is on the decline.
+
+That decline is also computational: OWL DL requires non-deterministic exponential time in the worst case, while OWL Full is undecidable. You don't pay that price for product markup — you pay it when inconsistency would be fatal, like in medicine.
+
+Complexity means the worst case grows as 2^n — with 100 concepts, no datacenter on Earth can solve. Undecidable means no algorithm can guarantee an answer at all, no matter how powerful data centers we have.
+
+In 2004 we had the enthusiasm but no tools. Now we have the tools — OWL libraries in Python and even an experimental schemaorg.owl — but we finally understand where to use them, and where not to.
+
+#### References:
+
+W3C Recommendation of [OWL](https://www.w3.org/TR/owl-features/)<br />
+Ontology Quality with [SHACLE](https://ceur-ws.org/Vol-4064/UKG-paper3.pdf)<br />
+Semantic Technologies [Oxford](https://www.oxfordsemantic.tech/faqs)<br />
+Schema.org vocabulary, [JSON-LD](https://schema.org/)
 
 Read also [The Name of the Mountain Flower](/blog/tech/the-name-of-the-mountain-flower) – an article on semantics and semiotics.
 

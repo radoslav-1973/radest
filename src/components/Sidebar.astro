@@ -36,19 +36,17 @@ const isActive = (href: string) => {
       <a class="socials__link" href={social.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <Icon name="github" />
       </a>
-
-      <a class="socials__link" href="/search" aria-label="Search" title="Search the site">
-        <svg xmlns="http://w3.org" width="1.25em" height="1.25em" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle;">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
+      <a class="socials__link" href="/mountain-adviser" aria-label="Adviser" title="Mountain Adviser">
+      	<Icon name="adviser" />
       </a>
-
+      <a class="socials__link" href="/search" aria-label="Search" title="Search the site">
+        <Icon name="search" />
+      </a>
       <button class="socials__link theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
         <Icon name="moon" class="theme-toggle__moon" />
         <Icon name="sun" class="theme-toggle__sun" />
       </button>
     </div>
-
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
       <span class="nav-toggle__label">Menu</span>
     </button>

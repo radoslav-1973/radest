@@ -3,15 +3,25 @@ import Layout from "../layouts/Layout.astro";
 import MountainChat from "../components/MountainChat.astro";
 ---
 
-<Layout
-  title="Mountain Adviser"
-  description="WebLLM and JSON rule knowledge"
->
+<Layout title="Mountain Adviser" description="WebLLM and JSON rule knowledge">
     <header class="blog-head">
     	  <h1 class="page__title">Mountain Adviser</h1>
-    	  <p class="blog-head__sub">WebLLM and JSON rule knowledge</p>
-    	  <br />
+    	  <p class="blog-head__sub pb-8">
+    	    Experimental version
+    	  </p>
     	  <MountainChat />
     </header>
-    
+    <div class="page prose">
+      <p>
+        The default selected option works only with JSON rules — without any requirement for WebGPU or downloading the LLM model. 
+        AI mode is optional and depending on the selected AI model, you will be asked to explicitly accept to download it (∼2GB). 
+        After you accept, the app will check if your device supports WebGPU and has enough free memory (∼4GB+ recommended). If not, it will 
+        not start the download at all and works only in JSON mode.
+      </p>
+      <p>
+        The idea is simple: The JSON mountain rules are constant, like the meter standard made of platinum. 
+        We don't let the LLM invent rules. We inject those rules into WebLLM, and the LLM is only allowed
+        to explain them, in natural language, for the specific mountain, weather and level. The model is the interpreter. The JSON is the law.
+      </p>
+    </div>  
 </Layout>

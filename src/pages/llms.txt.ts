@@ -31,7 +31,7 @@ export const GET: APIRoute = ({ site }) => {
 - [Peace Initiative](${url('/letter')}): Open letter to the Ukrainian and Russian embassies in Sofia.
 
 ## Featured blog posts 
-- [Retrospection - Before Christmas](${url('/blog/tech/retrospection-before_christmas')}): Looking back with gratitude, moving forward with a smile. A personal retrospection about the Gagarin watch, my work as a programmer, and why kindness matters.
+- [Does OWL Really Die?](${url('/blog/tech/does-owl-really-die')}): Why the most powerful language on the Web only seems dead and how a Senufo Bird, and a Makonde Mask prove it is alive.
 - [The Name of the Mountain Flower](${url('/blog/tech/the-name-of-the-mountain-flower')}): Semantic logic, semiotic meaning and dissociation.
 - [EACOP: How Can Development and Environmental Responsibility Go Hand in Hand?](${url('/blog/hiker/eacop')}): About the East African Crude Oil Pipeline.
 - [Your AI Agent is Not Going to Steal Your Job. Politicians Will, By Keeping You Scared of It](${url('/blog/tech/ai-for-well-being')}): For AI from a positive perspective.
