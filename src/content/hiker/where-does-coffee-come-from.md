@@ -1,5 +1,5 @@
 ---
-title: 'Where Does Coffee Travel From?'
+title: 'Where Does Coffee Come From?'
 description: 'How long has coffee been traveling from Ethiopia via Yemen and Mesopotamia to Europe? And how much longer have our words, from Proto-Bantu and Proto-Slavic, been traveling to say, mimi ni na yeye today? '
 pubDate: 2026-12-08
 featured: true
@@ -15,7 +15,7 @@ smelling of red soil and ripe coffee cherries.
 
 This morning I told Ester:
 
-**Nataka unipike kahawa** ☕ <br />
+**Nataka unipike kahawa.** ☕ <br />
 (I want you to make me coffee.)
 
 But this coffee traveled 1,000 years to reach me.<br />
@@ -26,8 +26,8 @@ And finally it came to Europe — we call it *Cafe*.
 
 That sounds like a long journey, but just imagine how much longer our words have been traveling just to say now:
 
-**Mimi ninapenda kahawa** <br />
-(I love coffee)
+**Mimi ninapenda kahawa.** <br />
+(I love coffee.)
 
 Almost NO Indo-European language conjugates verbs by prefix like Swahilly (Bantu) (ni- / u- / a- / tu-).<br />
 In Swahili: *ni-na-penda, u-na-penda...*
@@ -36,18 +36,18 @@ There are only 4 Indo-European exceptions where prefixes DO the work:
 
 *1. The Augment — Ancient ones*<br />
 In ancient and modern Greek and Armenian: a prefix *e-* (*a-* in Sanskrit) indicating a past tense of a verb.<br />
-In Greek: _γράφω_ (I write) → _έ-γραψα_ (I wrote)
+In Greek: _γράφω_ (I write) → _έ-γραψα_ (I wrote).
 
 *2. Slavic aspect — Bulgarian!*<br />
 Bulgarian, Russian don't use prefixes for PERSON, but for MEANING:<br />
-Bulgarian: *o-obicham* — the *o-* is a real Slavic prefix! It means "around-custom" or "around-habit" and it comes from bulgarian o-obichaj
+Bulgarian: *o-obicham* — the *o-* is a real Slavic prefix! It means "around-custom" or "around-habit" and it comes from bulgarian o-obichaj.
 
 *3. Celtic — the closest to Bantu in Europe* <br />
 Welsh, Irish, Breton: they use pre-verbal particles that work like Bantu prefixes<br />
 Welsh: *mi caraf* (I love), *fe caraf* (he loves) — particle before verb does the job, not suffix.
 
 *4. German / Dutch separable prefixes*<br />
-_kommen_ → _an-kommen, aus-kommen_ — prefix changes meaning, like Bantu, but still suffix for person: _ich komme an_
+_kommen_ → _an-kommen, aus-kommen_ — prefix changes meaning, like Bantu, but still suffix for person: _ich komme an_.
 
 Mesopotamia is the origin of this system: Akkadian, Arabic and Hebrew.<br />
 *Semitic languages use prefix AND suffix together.*
@@ -68,6 +68,6 @@ Wewe na mimi. Obicham te, you are my obichaj.
 
 [Ester](mailto:ester@rades.top) & [Radoslav](https://radoslav.xyz/)
 
-See also [Cultural Diversity in Tanzania](/blog/hiker/cultural-diversity) – a short story on tribes, temples, and songs
+See also [Cultural Diversity in Tanzania](/blog/hiker/cultural-diversity) – a short story on tribes, temples, and songs.
 
 Read also [The Name of the Mountain Flower](/blog/tech/the-name-of-the-mountain-flower) – an article on semantics and semiotics.
