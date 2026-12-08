@@ -89,16 +89,13 @@ Far-green dystopianism and far-right climate denial each obstruct that task in d
 
 A serious response should therefore be neither utopian nor dismissive. It should be empirical, technologically open, economically literate and socially realistic. Climate change is a major problem—but it is not proof that human progress must end. It is a reason to improve the technologies and institutions through which progress is achieved.
 
----
-
 ### References:
 International Atomic Energy Agency [IAEA](https://www.iaea.org/topics) <br />
 International Energy Agency [IEA](https://www.iea.org/reports/) <br />
 The Intergovernmental Panel on Climate Change [IPCC](https://www.ipcc.ch/library/) <br />
 
----
+### Post script
 
-### Post script:
 In 1973 a Saudi Arabian minister in Organization of the Petroleum Exporting Countries (OPEC) [Ahmed Zaki Yamani](https://en.wikipedia.org/wiki/Ahmed_Zaki_Yamani), said:
 
 > The Stone Age did not end because the world ran out of stones, and the Oil Age will not end because we run out of oil.

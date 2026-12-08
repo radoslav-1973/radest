@@ -1,0 +1,73 @@
+---
+title: 'Where Does Coffee Travel From?'
+description: 'How long has coffee been traveling from Ethiopia via Yemen and Mesopotamia to Europe? And how much longer have our words, from Proto-Bantu and Proto-Slavic, been traveling to say, mimi ni na yeye today? '
+pubDate: 2026-12-08
+featured: true
+tags: ['coffee', 'Kilimanjaro', 'Swahili', 'Bantu']
+---
+
+Delicious coffee is grown on the lower slopes of Kilimanjaro. Coffee thrives best in dappled shade — like you and me under a tree. 
+
+That's why on the lower slopes of Kilimanjaro, the Chagga people don't plant coffee alone. They plant the little saplings around 
+the big mothers — banana, mango, grevillea. The big trees protect them, give them shade, give them "obichaj". Ester and I walked 12 km 
+through that. Not a plantation, but a forest garden. Light falling in pieces through leaves. The air was wet and sweet, 
+smelling of red soil and ripe coffee cherries.
+
+This morning I told Ester:
+
+**Nataka unipike kahawa** ☕ <br />
+(I want you to make me coffee.)
+
+But this coffee traveled 1,000 years to reach me.<br />
+It started in Ethiopia. Then to Yemen. Then, in Mesopotamia, where it was called *Kakhva*.<br />
+Then Swahili traders carried it across the sea and called it *Kahawa*.<br />
+Then via Turkey — Istanbul made it a ritual, they called it *Kahve*.<br />
+And finally it came to Europe — we call it *Cafe*.
+
+That sounds like a long journey, but just imagine how much longer our words have been traveling just to say now:
+
+**Mimi ninapenda kahawa** <br />
+(I love coffee)
+
+Almost NO Indo-European language conjugates verbs by prefix like Swahilly (Bantu) (ni- / u- / a- / tu-).<br />
+In Swahili: *ni-na-penda, u-na-penda...*
+
+There are only 4 Indo-European exceptions where prefixes DO the work:
+
+*1. The Augment — Ancient ones*<br />
+In ancient and modern Greek and Armenian: a prefix *e-* (*a-* in Sanskrit) indicating a past tense of a verb.<br />
+In Greek: _γράφω_ (I write) → _έ-γραψα_ (I wrote)
+
+*2. Slavic aspect — Bulgarian!*<br />
+Bulgarian, Russian don't use prefixes for PERSON, but for MEANING:<br />
+Bulgarian: *o-obicham* — the *o-* is a real Slavic prefix! It means "around-custom" or "around-habit" and it comes from bulgarian o-obichaj
+
+*3. Celtic — the closest to Bantu in Europe* <br />
+Welsh, Irish, Breton: they use pre-verbal particles that work like Bantu prefixes<br />
+Welsh: *mi caraf* (I love), *fe caraf* (he loves) — particle before verb does the job, not suffix.
+
+*4. German / Dutch separable prefixes*<br />
+_kommen_ → _an-kommen, aus-kommen_ — prefix changes meaning, like Bantu, but still suffix for person: _ich komme an_
+
+Mesopotamia is the origin of this system: Akkadian, Arabic and Hebrew.<br />
+*Semitic languages use prefix AND suffix together.*
+
+Why?
+
+*1. Afro-Asiatic family (Arabic, Hebrew, Akkadian):*
+They invented the *circumfix*: person is a prefix for unfinished action, suffix for finished action. Time changes the place.
+
+*2. Bantu took the prefix idea and made it perfect:*
+Swahili kept ONLY the prefix system and made it super clean: *ni-, u-, a-, tu-, m-, wa-* for everything.
+
+In Indo-European thinks: "I HAVE her" means "She belongs to me".
+
+In Swahili, and in all Bantu: "Nina" is NOT "I own" or "I have" as it litteraly would be translated. It's "I am with".<br />
+When Bantu say, "Mimi ni na yeye", it's "I am with her", "She and I". No one belongs to anyone.<br />
+Wewe na mimi. Obicham te, you are my obichaj.
+
+[Ester](mailto:ester@rades.top) & [Radoslav](https://radoslav.xyz/)
+
+See also [Cultural Diversity in Tanzania](/blog/hiker/cultural-diversity) – a short story on tribes, temples, and songs
+
+Read also [The Name of the Mountain Flower](/blog/tech/the-name-of-the-mountain-flower) – an article on semantics and semiotics.

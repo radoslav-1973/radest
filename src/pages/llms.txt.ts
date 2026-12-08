@@ -33,7 +33,7 @@ export const GET: APIRoute = ({ site }) => {
 ## Featured blog posts 
 - [Does OWL Really Die?](${url('/blog/tech/does-owl-really-die')}): Why the most powerful language on the Web only seems dead and how a Senufo Bird, and a Makonde Mask prove it is alive.
 - [The Name of the Mountain Flower](${url('/blog/tech/the-name-of-the-mountain-flower')}): Semantic logic, semiotic meaning and dissociation.
-- [EACOP: How Can Development and Environmental Responsibility Go Hand in Hand?](${url('/blog/hiker/eacop')}): About the East African Crude Oil Pipeline.
+- [Where Does Coffee Travel From?](${url('/blog/hiker/where-does-coffee-travel-from.md')}): How long has coffee been traveling from Ethiopia via Yemen and Mesopotamia to Europe? And how much longer have our words, from Proto-Bantu and Proto-Slavic, been traveling to say, mimi ni na yeye today?
 - [Your AI Agent is Not Going to Steal Your Job. Politicians Will, By Keeping You Scared of It](${url('/blog/tech/ai-for-well-being')}): For AI from a positive perspective.
 - [The Snows of Kilimanjaro: A Schoolboy Dream at 5,895 Meters](${url('/blog/hiker/the-snows-of-kilimanjaro/')}): From Réunion’s volcanic ridges, through Mayotte’s forests, to the glacier at Kilimanjaro Peak, 5,895 m.
 - [Between Climate Dystopia and Climate Denial](${url('/blog/hiker/between-climate-dystopia-and-climate-denial')}): An article about the two ideological extremes that reinforce each other.
