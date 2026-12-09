@@ -71,6 +71,23 @@ In Swahili, and in all Bantu: "Nina" is NOT "I own" or "I have" as it litteraly 
 When Bantu say, "Mimi ni na yeye", it's "I am with her", "She and I". No one belongs to anyone.<br />
 Wewe na mimi. Obicham te, you are my obichaj.
 
+P.S. — For those who love science
+
+I wrote this post from the heart, but the science says the same, from The Story of Swahili book:
+
+**Swahili enriched, yet preserved its Bantu identity.**
+
+1. Arabic is the biggest donor — but through Arabic came the world:<br />
+Of 3,006 loanwords in Johnson's dictionary, 2,354 (80%) are of Arabic origin — but many came through Arabic from Sanskrit, Persian, Greek, Aramaic. And they stayed in trade, religion, and science. That makes Swahili cosmopolitan in vocabulary. But the heart stayed Bantu.
+
+2. Borrowing was creative, not passive:<br />
+The book calls it “a pragmatically creative process,” not copy-and-paste. The Bantu cannot end a word in a consonant, so Arabic **sukar** became **sukari**, **sabun** became **sabuni**, and every borrowed noun got a class prefix: **daftar** became **madaftari** with **ma-** for plural.
+
+3. Ajami was erased, then preserved by those who erased it:<br />
+Many Ajami documents were lost in Portuguese lootings 1500–1700. During the colonial era, Germans and English “derailed the use of Ajami by introducing and enforcing the use of the roman script.” Today Ajami survives in limited use in Zanzibar and Pemba. Most surviving manuscripts are now in colonial collections — Taylor, Hichens, Werner, Knappert, Whiteley, Allen — at Dar es Salaam and SOAS, London.
+
+Download [The Story of Swahili](https://ohioopen.library.ohio.edu/oupress/20/) legally.
+
 [Ester](mailto:ester@rades.top) & [Radoslav](https://radoslav.xyz/)
 
 See also [Cultural Diversity in Tanzania](/blog/hiker/cultural-diversity) – a short story on tribes, temples, and songs.
