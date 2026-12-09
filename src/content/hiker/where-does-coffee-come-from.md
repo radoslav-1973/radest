@@ -2,6 +2,7 @@
 title: 'Where Does Coffee Come From?'
 description: 'How long has coffee been traveling from Ethiopia via Yemen and Mesopotamia to Europe? And how much longer have our words, from Proto-Bantu and Proto-Slavic, been traveling to say, mimi ni na yeye today? '
 pubDate: 2026-12-08
+updatedDate: 2026-12-09
 featured: true
 tags: ['coffee', 'Kilimanjaro', 'Swahili', 'Bantu']
 ---
@@ -18,19 +19,24 @@ This morning I told Ester:
 **Nataka unipike kahawa.** ☕ <br />
 (I want you to make me coffee.)
 
-But this coffee traveled 1,000 years to reach me.<br />
-It started in Ethiopia. Then to Yemen. Then, in Mesopotamia, where it was called *Kakhva*.<br />
-Then Swahili traders carried it across the sea and called it *Kahawa*.<br />
-Then via Turkey — Istanbul made it a ritual, they called it *Kahve*.<br />
-And finally it came to Europe — we call it *Cafe*.
+But this coffee traveled 1,000 years to reach me:
+
+It started in Ethiopia. Then to Yemen. Then, through Mesopotamia — mother of Akkadian, Arabic and Hebrew — where 
+Arabs called it Qahwa. Then Swahili traders carried it across the sea and called it *Kahawa*. Then via 
+Turkey — Istanbul made it a ritual, they called it *Kahve*. And finally it came to Europe — we call it *Cafe*.
 
 That sounds like a long journey, but just imagine how much longer our words have been traveling just to say now:
 
 **Mimi ninapenda kahawa.** <br />
 (I love coffee.)
 
-Almost NO Indo-European language conjugates verbs by prefix like Swahilly (Bantu) (ni- / u- / a- / tu-).<br />
+Almost NO Indo-European language conjugates verbs by prefix like Swahili (Bantu) (ni- / u- / a- / tu-).<br />
 In Swahili: *ni-na-penda, u-na-penda...*
+
+What confuses people is Swahili vocabulary:
+- On one side, ∼35-40% of Swahili words are from Arabic — penzi, furaha, habari, dawa, sahau — all Arabic.
+- On the other side, the grammar, the skeleton, is Bantu. And the heart is Bantu: moyo (heart), penda (love), mimi, wewe — all Bantu.
+- And last but not least, before the 1960s Ajami (Swahili in Arabic script) was normal in Zanzibar, Lamu, Pate, Tanga. Today in mainland Tanzania less than 5% can read it. Schools teach only Latin. It still lives in Zanzibar (especially Old Town), Lamu, Pemba, some madrasas, old love poems, and older people.
 
 There are only 4 Indo-European exceptions where prefixes DO the work:
 
@@ -38,9 +44,8 @@ There are only 4 Indo-European exceptions where prefixes DO the work:
 In ancient and modern Greek and Armenian: a prefix *e-* (*a-* in Sanskrit) indicating a past tense of a verb.<br />
 In Greek: _γράφω_ (I write) → _έ-γραψα_ (I wrote).
 
-*2. Slavic aspect — Bulgarian!*<br />
-Bulgarian, Russian don't use prefixes for PERSON, but for MEANING:<br />
-Bulgarian: *o-obicham* — the *o-* is a real Slavic prefix! It means "around-custom" or "around-habit" and it comes from bulgarian o-obichaj.
+*2. Slavic aspect — Bulgarian, Russian*<br />
+Bulgarian don't use prefixes for PERSON, but for MEANING: obicham (обичам) — the prefix o- (from около, around) is a real Slavic prefix! It means “around-custom” / “around-habit” and it comes from o-obichaj (обичай).
 
 *3. Celtic — the closest to Bantu in Europe* <br />
 Welsh, Irish, Breton: they use pre-verbal particles that work like Bantu prefixes<br />
@@ -54,7 +59,7 @@ Mesopotamia is the origin of this system: Akkadian, Arabic and Hebrew.<br />
 
 Why?
 
-*1. Afro-Asiatic family (Arabic, Hebrew, Akkadian):*
+*1. Afro-Asiatic family ([Akkadian](https://onomastikon.org/languages/akkadian), [Hebrew](https://onomastikon.org/languages/biblical-hebrew), [Arabic](https://onomastikon.org/languages/classical-arabic)):*
 They invented the *circumfix*: person is a prefix for unfinished action, suffix for finished action. Time changes the place.
 
 *2. Bantu took the prefix idea and made it perfect:*
