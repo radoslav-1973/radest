@@ -108,11 +108,9 @@ OWL didn't die. It was too powerful for things like products, so we put it in a 
 
 That is why I built two ontologies. Not to be academic. To be true to what I saw.
 
-Full ontologies:<br />
-Senufo: https://radest.top/ontology/senufo <br />
-Makonde: https://radest.top/ontology/makonde <br />
+Full ontologies: [Senufo](/ontology/senufo/) and [Makonde](/ontology/makonde/)
 
-Permanent IDs (PR #7401 — under review):<br />
+Permanent IDs (ttls):<br />
 https://w3id.org/radest-senufo <br />
 https://w3id.org/radest-makonde
 

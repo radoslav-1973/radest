@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senufo Ontology - Porpianong | w3id.org/radest-senufo</title>
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<style>
+  pre.w3-code {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    white-space: pre;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 1rem;
+  }
+  @media (max-width: 600px) {
+    pre.w3-code { font-size: 11px; }
+  }
+</style>
+</head>
+<body class="w3-light-grey">
+<div class="w3-content w3-white" style="max-width:800px">
+  <header class="w3-container w3-black w3-padding-32">
+    <h1>Senufo Ontology</h1>
+    <p>Permanent ID: <code>https://w3id.org/radest-senufo</code><br>
+    Canonical: <code>https://radest.top/ontology/senufo/</code><br>
+    Author: Radoslav Ganev, Sofia — Côte d'Ivoire</p>
+  </header>
+  <div class="w3-container w3-padding-32">
+    <p>Illustrative OWL ontology. The Senufo believe all plants, animals, water are alive with spiritual energy. The Porpianong is the most sacred Nature Spirit.</p>
+
+    <h2>Classes</h2>
+<ul class="w3-ul w3-bordered">
+  <li><b>senufo:SenufoPeople</b> — West African people, farming, carving, Poro</li>
+  <li><b>senufo:SenufoLanguage</b> — Group of ~30 Gur languages, Niger-Congo</li>
+  <li><b>senufo:SenufoReligion</b> — Animist, Kulotiolo + nature spirits</li>
+  <li><b>senufo:PoroSociety</b> — Male initiation: education, law, secret knowledge</li>
+  <li><b>senufo:SandogoSociety</b> — Female initiation and divination</li>
+  <li><b>senufo:Kulotiolo</b> — Creator God, distant, reached through spirits</li>
+  <li><b>senufo:Porpianong</b> — Most Sacred Nature Spirit, oldest creation spirit</li>
+  <li><b>senufo:NatureSpirit</b></li>
+  <li><b>senufo:Spirit</b></li>
+  <li><b>senufo:CreatorGod</b></li>
+  <li><b>senufo:HumanCommunity</b> / <b>senufo:Language</b> / <b>senufo:Country</b> / <b>senufo:CulturalCenter</b> / <b>senufo:Religion</b> / <b>senufo:InitiationSociety</b></li>
+  <li><b>senufo:Plant</b> / <b>senufo:Animal</b> / <b>senufo:Water</b> / <b>senufo:Land</b></li>
+  <li><b>senufo:SeedOfLife</b> — What Porpianong carries: life, knowledge, creation</li>
+  <li><b>senufo:MostSacred</b> — Sacredness value</li>
+</ul>
+
+<h2>Object Properties</h2>
+<ul class="w3-ul w3-bordered">
+  <li><b>senufo:livesIn</b> — SenufoPeople lives in Côte d'Ivoire, Mali, Burkina Faso</li>
+  <li><b>senufo:speaks</b> — SenufoPeople speaks SenufoLanguage</li>
+  <li><b>senufo:hasCenter</b> / <b>senufo:hasCity</b> — Korhogo, Sikasso</li>
+  <li><b>senufo:practices</b> — Practices SenufoReligion, Poro, Sandogo</li>
+  <li><b>senufo:believesIn</b> — Believes in Kulotiolo</li>
+  <li><b>senufo:isAliveIn</b> — NOT subClassOf Abstract, but alive in physical</li>
+  <li><b>senufo:fliesOver</b> / <b>senufo:spreads</b> — Flies over Land, spreads SeedOfLife</li>
+  <li><b>senufo:hasSacredness</b> — Has sacredness MostSacred</li>
+  <li><b>senufo:isSacredTo</b> / <b>senufo:isSymbolOf</b> — Sacred to SenufoPeople, symbol of Poro</li>
+</ul>
+    
+    <h2>OWL — Turtle</h2>
+    <pre class="w3-code">
+@prefix senufo: &lt;https://w3id.org/radest-senufo#&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+# Who are Senufo people?
+
+senufo:SenufoPeople a owl:Class ;
+    rdfs:label "Senufo People"@en ;
+    rdfs:comment "A large West African ethno-linguistic group, known for farming, woodcarving, masks, and Poro initiation."@en ;
+    rdfs:subClassOf senufo:HumanCommunity .
+
+senufo:SenufoLanguage a owl:Class ;
+    rdfs:label "Senufo Language"@en ;
+    rdfs:comment "A group of about 30 related languages, part of the Gur family, Niger-Congo. Not one language, but a language family."@en ;
+    rdfs:subClassOf senufo:Language .
+    
+# Where are Senufo people from?
+
+senufo:WestAfrica a owl:Class ;
+    rdfs:label "West Africa"@en .
+
+senufo:CoteDIvoire a senufo:Country ;
+    rdfs:label "Côte d'Ivoire"@en ;
+    senufo:hasCity senufo:Korhogo .
+
+senufo:Mali a senufo:Country ;
+    rdfs:label "Mali"@en ;
+    senufo:hasCity senufo:Sikasso .
+
+senufo:BurkinaFaso a senufo:Country ;
+    rdfs:label "Burkina Faso"@en .
+
+senufo:Korhogo a senufo:CulturalCenter ;
+    rdfs:label "Korhogo"@en ;
+    rdfs:comment "Cultural capital of Senufo in Côte d'Ivoire. Center of Poro, carving, and Porpianong mythology."@en .
+
+senufo:SenufoPeople senufo:livesIn senufo:CoteDIvoire , senufo:Mali , senufo:BurkinaFaso ;
+    senufo:speaks senufo:SenufoLanguage ;
+    senufo:hasCenter senufo:Korhogo .
+    
+# What kind of religion is this?
+
+senufo:SenufoReligion a owl:Class ;
+    rdfs:label "Senufo Religion"@en ;
+    rdfs:comment "Traditional animist religion, centered on Kulotiolo, the Creator God, and on nature spirits. Islam and Christianity came later, but did not erase it."@en ;
+    rdfs:subClassOf senufo:Religion .
+
+senufo:Kulotiolo a senufo:CreatorGod ;
+    rdfs:label "Kulotiolo"@en ;
+    rdfs:comment "The Creator God, distant, creator of the world. People do not pray to him directly, but through spirits."@en .
+
+senufo:PoroSociety a owl:Class ;
+    rdfs:label "Poro Society"@en ;
+    rdfs:comment "Male initiation society. Education, law, morality, and secret knowledge. Boys become men through Poro."@en ;
+    rdfs:subClassOf senufo:InitiationSociety .
+
+senufo:SandogoSociety a owl:Class ;
+    rdfs:label "Sandogo Society"@en ;
+    rdfs:comment "Female initiation and divination society, complementary to Poro."@en .
+
+senufo:SenufoPeople senufo:practices senufo:SenufoReligion , senufo:PoroSociety , senufo:SandogoSociety ;
+    senufo:believesIn senufo:Kulotiolo .
+    
+# Description of the bird
+
+senufo:Porpianong a owl:Class ;
+    rdfs:subClassOf senufo:NatureSpirit ;
+    rdfs:label "Porpianong, the Hornbill"@en ;
+    rdfs:comment "Primordial hornbill, first being created by Kulotiolo. Embodiment of knowledge, creation, and the seed of life. Symbol of Poro."@en ;
+    senufo:isAliveIn senufo:Plant , senufo:Animal , senufo:Water ;
+    senufo:fliesOver senufo:Land ;
+    senufo:spreads senufo:SeedOfLife ;
+    senufo:hasSacredness senufo:MostSacred ;
+    senufo:isSacredTo senufo:SenufoPeople ;
+    senufo:isSymbolOf senufo:PoroSociety .
+
+senufo:SeedOfLife a owl:Class ;
+    rdfs:label "Seed of Life"@en ;
+    rdfs:comment "What Porpianong carries. Life, knowledge, and creation given to humans."@en .
+    </pre>
+    <p class="w3-small w3-opacity">License: CC BY 4.0 — Please cite: Radoslav Ganev (2026) Senufo Ontology, w3id.org/radest-senufo</p>
+  </div>
+</div>
+</body>
+</html>
+
+# Correction of Western mis-modeling:
+# NOT: Porpianong subClassOf Abstract
+# BUT: Porpianong isAliveIn Plant, Animal, Water

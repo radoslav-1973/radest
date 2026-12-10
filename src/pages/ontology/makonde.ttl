@@ -1,0 +1,138 @@
+@prefix makonde: <https://w3id.org/radest-makonde#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/radest-makonde> a owl:Ontology ;
+    rdfs:label "Makonde Ontology"@en ;
+    rdfs:comment "Makonde people, homeland, religion, and Mapiko mask. Permanent ID: https://w3id.org/radest-makonde"@en .
+
+# --- Generic classes ---
+
+makonde:HumanCommunity a owl:Class .
+makonde:Language a owl:Class .
+makonde:Country a owl:Class .
+makonde:CulturalCenter a owl:Class .
+makonde:Homeland a owl:Class .
+makonde:Religion a owl:Class .
+makonde:InitiationSociety a owl:Class .
+makonde:CreatorGod a owl:Class .
+makonde:Spirit a owl:Class .
+makonde:NatureSpirit a owl:Class .
+makonde:Mask a owl:Class .
+
+# --- Properties ---
+
+makonde:livesIn a owl:ObjectProperty .
+makonde:speaks a owl:ObjectProperty .
+makonde:hasHomeland a owl:ObjectProperty .
+makonde:hasCenter a owl:ObjectProperty .
+makonde:hasRegion a owl:ObjectProperty .
+makonde:hasCity a owl:ObjectProperty .
+makonde:practices a owl:ObjectProperty .
+makonde:believesIn a owl:ObjectProperty .
+makonde:honors a owl:ObjectProperty .
+makonde:isSacredTo a owl:ObjectProperty .
+makonde:isUsedIn a owl:ObjectProperty .
+makonde:embodies a owl:ObjectProperty .
+makonde:hasSacredness a owl:ObjectProperty .
+makonde:isArtOf a owl:ObjectProperty .
+
+# --- Who ---
+
+makonde:MakondePeople a owl:Class ;
+    rdfs:label "Makonde People"@en ;
+    rdfs:comment "A Bantu people of East Africa, famous worldwide for woodcarving, Mapiko masks, and initiation dances. Matrilineal society."@en ;
+    rdfs:subClassOf makonde:HumanCommunity .
+
+makonde:MakondeLanguage a owl:Class ;
+    rdfs:label "Makonde Language"@en ;
+    rdfs:comment "Chimakonde, a Bantu language, Niger-Congo family. Spoken in Tanzania and Mozambique."@en ;
+    rdfs:subClassOf makonde:Language .
+
+# --- Where ---
+
+makonde:Tanzania a makonde:Country ;
+    rdfs:label "Tanzania"@en ;
+    makonde:hasRegion makonde:MakondePlateau ;
+    makonde:hasCity makonde:Mtwara .
+
+makonde:Mozambique a makonde:Country ;
+    rdfs:label "Mozambique"@en ;
+    makonde:hasCity makonde:Mueda .
+
+makonde:Kenya a makonde:Country ;
+    rdfs:label "Kenya"@en ;
+    rdfs:comment "Smaller Makonde communities migrated to Kenya."@en .
+
+makonde:MakondePlateau a makonde:Homeland ;
+    rdfs:label "Makonde Plateau"@en ;
+    rdfs:comment "The original homeland, on the border of Tanzania and Mozambique, above the Ruvuma River. The place where Makonde identity was born."@en .
+
+makonde:Mtwara a makonde:CulturalCenter ;
+    rdfs:label "Mtwara"@en ;
+    rdfs:comment "Main Makonde city in Tanzania, on the Indian Ocean coast."@en .
+
+makonde:Mueda a makonde:CulturalCenter ;
+    rdfs:label "Mueda"@en ;
+    rdfs:comment "Main Makonde center in Mozambique, on the Makonde Plateau."@en .
+
+makonde:MakondePeople makonde:livesIn makonde:Tanzania , makonde:Mozambique , makonde:Kenya ;
+    makonde:speaks makonde:MakondeLanguage ;
+    makonde:hasHomeland makonde:MakondePlateau ;
+    makonde:hasCenter makonde:Mtwara , makonde:Mueda .
+
+# --- Religion ---
+
+makonde:MakondeReligion a owl:Class ;
+    rdfs:label "Makonde Religion"@en ;
+    rdfs:comment "Traditional animist religion, centered on ancestors, spirits, and Nnungu, the Creator God. Islam and Christianity came later, but ancestor veneration remains."@en ;
+    rdfs:subClassOf makonde:Religion .
+
+makonde:Nnungu a makonde:CreatorGod ;
+    rdfs:label "Nnungu"@en ;
+    rdfs:comment "The Creator God, distant and powerful. People reach him through ancestors and spirits."@en .
+
+makonde:AncestorSpirit a owl:Class ;
+    rdfs:label "Ancestor Spirit"@en ;
+    rdfs:comment "The dead are not gone. Ancestors protect, guide, and punish. Masks and dances keep them alive."@en ;
+    rdfs:subClassOf makonde:Spirit .
+
+makonde:Sheitani a owl:Class ;
+    rdfs:label "Sheitani Spirit"@en ;
+    rdfs:comment "Wild, powerful nature spirits, often carved as Sheitani figures — strange, humorous, frightening. They live in forest, water, and dreams."@en ;
+    rdfs:subClassOf makonde:NatureSpirit .
+
+makonde:Jando a owl:Class ;
+    rdfs:label "Jando"@en ;
+    rdfs:comment "Male initiation: circumcision, teaching, and Mapiko dance. Boys become men."@en ;
+    rdfs:subClassOf makonde:InitiationSociety .
+
+makonde:Unyago a owl:Class ;
+    rdfs:label "Unyago"@en ;
+    rdfs:comment "Female initiation: teaching, dance, and passage to womanhood, complementary to Jando."@en ;
+    rdfs:subClassOf makonde:InitiationSociety .
+
+makonde:MakondePeople makonde:practices makonde:MakondeReligion , makonde:Jando , makonde:Unyago ;
+    makonde:believesIn makonde:Nnungu ;
+    makonde:honors makonde:AncestorSpirit .
+
+# --- Mask ---
+
+makonde:MostSacred a owl:NamedIndividual ;
+    rdfs:label "Most Sacred"@en .
+
+makonde:Mapiko a owl:Class ;
+    rdfs:label "Mapiko Mask"@en ;
+    rdfs:comment "The famous Makonde helmet mask, worn in dance on the head. It is not decoration — it IS the ancestor, the spirit, made alive in dance."@en ;
+    rdfs:subClassOf makonde:Mask ;
+    makonde:isSacredTo makonde:MakondePeople ;
+    makonde:isUsedIn makonde:Jando ;
+    makonde:embodies makonde:AncestorSpirit ;
+    makonde:hasSacredness makonde:MostSacred .
+
+makonde:Woodcarving a owl:Class ;
+    rdfs:label "Woodcarving"@en ;
+    rdfs:comment "Makonde carving is world-famous. From Mapiko masks to Sheitani figures to Ujamaa — the tree of life, many bodies in one."@en ;
+    makonde:isArtOf makonde:MakondePeople .

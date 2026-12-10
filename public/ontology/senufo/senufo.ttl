@@ -1,0 +1,119 @@
+@prefix senufo: <https://w3id.org/radest-senufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/radest-senufo> a owl:Ontology ;
+    rdfs:label "Senufo Ontology"@en ;
+    rdfs:comment "Senufo people, homeland, religion, and Porpianong, the Hornbill. Permanent ID: https://w3id.org/radest-senufo"@en .
+
+# --- Generic classes ---
+
+senufo:HumanCommunity a owl:Class .
+senufo:Language a owl:Class .
+senufo:Country a owl:Class .
+senufo:CulturalCenter a owl:Class .
+senufo:Religion a owl:Class .
+senufo:InitiationSociety a owl:Class .
+senufo:CreatorGod a owl:Class .
+senufo:NatureSpirit a owl:Class .
+senufo:Spirit a owl:Class .
+
+# --- Properties ---
+
+senufo:livesIn a owl:ObjectProperty .
+senufo:speaks a owl:ObjectProperty .
+senufo:hasCenter a owl:ObjectProperty .
+senufo:hasCity a owl:ObjectProperty .
+senufo:practices a owl:ObjectProperty .
+senufo:believesIn a owl:ObjectProperty .
+senufo:isAliveIn a owl:ObjectProperty .
+senufo:fliesOver a owl:ObjectProperty .
+senufo:spreads a owl:ObjectProperty .
+senufo:hasSacredness a owl:ObjectProperty .
+senufo:isSacredTo a owl:ObjectProperty .
+senufo:isSymbolOf a owl:ObjectProperty .
+
+# --- Who ---
+
+senufo:SenufoPeople a owl:Class ;
+    rdfs:label "Senufo People"@en ;
+    rdfs:comment "A large West African ethno-linguistic group, known for farming, woodcarving, masks, and Poro initiation."@en ;
+    rdfs:subClassOf senufo:HumanCommunity .
+
+senufo:SenufoLanguage a owl:Class ;
+    rdfs:label "Senufo Language"@en ;
+    rdfs:comment "A group of about 30 related languages, part of the Gur family, Niger-Congo. Not one language, but a language family."@en ;
+    rdfs:subClassOf senufo:Language .
+
+# --- Where ---
+
+senufo:CoteDIvoire a senufo:Country ;
+    rdfs:label "Côte d'Ivoire"@en ;
+    senufo:hasCity senufo:Korhogo .
+
+senufo:Mali a senufo:Country ;
+    rdfs:label "Mali"@en ;
+    senufo:hasCity senufo:Sikasso .
+
+senufo:BurkinaFaso a senufo:Country ;
+    rdfs:label "Burkina Faso"@en .
+
+senufo:Korhogo a senufo:CulturalCenter ;
+    rdfs:label "Korhogo"@en ;
+    rdfs:comment "Cultural capital of Senufo in Côte d'Ivoire. Center of Poro, carving, and Porpianong mythology."@en .
+
+senufo:Sikasso a senufo:CulturalCenter ;
+    rdfs:label "Sikasso"@en .
+
+senufo:SenufoPeople senufo:livesIn senufo:CoteDIvoire , senufo:Mali , senufo:BurkinaFaso ;
+    senufo:speaks senufo:SenufoLanguage ;
+    senufo:hasCenter senufo:Korhogo .
+
+# --- Religion ---
+
+senufo:SenufoReligion a owl:Class ;
+    rdfs:label "Senufo Religion"@en ;
+    rdfs:comment "Traditional animist religion, centered on Kulotiolo, the Creator God, and on nature spirits. Islam and Christianity came later, but did not erase it."@en ;
+    rdfs:subClassOf senufo:Religion .
+
+senufo:Kulotiolo a senufo:CreatorGod ;
+    rdfs:label "Kulotiolo"@en ;
+    rdfs:comment "The Creator God, distant, creator of the world. People do not pray to him directly, but through spirits."@en .
+
+senufo:PoroSociety a owl:Class ;
+    rdfs:label "Poro Society"@en ;
+    rdfs:comment "Male initiation society. Education, law, morality, and secret knowledge. Boys become men through Poro."@en ;
+    rdfs:subClassOf senufo:InitiationSociety .
+
+senufo:SandogoSociety a owl:Class ;
+    rdfs:label "Sandogo Society"@en ;
+    rdfs:comment "Female initiation and divination society, complementary to Poro."@en ;
+    rdfs:subClassOf senufo:InitiationSociety .
+
+senufo:SenufoPeople senufo:practices senufo:SenufoReligion , senufo:PoroSociety , senufo:SandogoSociety ;
+    senufo:believesIn senufo:Kulotiolo .
+
+# --- Bird ---
+
+senufo:Plant a owl:Class .
+senufo:Animal a owl:Class .
+senufo:Water a owl:Class .
+senufo:Land a owl:Class .
+senufo:SeedOfLife a owl:Class ;
+    rdfs:label "Seed of Life"@en ;
+    rdfs:comment "What Porpianong carries. Life, knowledge, and creation given to humans."@en .
+senufo:MostSacred a owl:NamedIndividual ;
+    rdfs:label "Most Sacred"@en .
+
+senufo:Porpianong a owl:Class ;
+    rdfs:label "Porpianong, the Hornbill"@en ;
+    rdfs:comment "Primordial hornbill, first being created by Kulotiolo. Embodiment of knowledge, creation, and the seed of life. Symbol of Poro."@en ;
+    rdfs:subClassOf senufo:NatureSpirit ;
+    senufo:isAliveIn senufo:Plant , senufo:Animal , senufo:Water ;
+    senufo:fliesOver senufo:Land ;
+    senufo:spreads senufo:SeedOfLife ;
+    senufo:hasSacredness senufo:MostSacred ;
+    senufo:isSacredTo senufo:SenufoPeople ;
+    senufo:isSymbolOf senufo:PoroSociety .

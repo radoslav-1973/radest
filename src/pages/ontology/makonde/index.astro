@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makonde Ontology - Anwalindembo | w3id.org/radest-makonde</title>
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<style>
+  pre.w3-code {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    white-space: pre;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 1rem;
+  }
+  @media (max-width: 600px) {
+    pre.w3-code { font-size: 11px; }
+  }
+</style>
+</head>
+<body class="w3-light-grey">
+<div class="w3-content w3-white" style="max-width:800px">
+  <header class="w3-container w3-black w3-padding-32">
+    <h1>Makonde Ontology</h1>
+    <p>Permanent ID: <code>https://w3id.org/radest-makonde</code><br>
+    Canonical: <code>https://radest.top/ontology/makonde/</code><br>
+    Author: Radoslav Ganev, Sofia — Tanzania field notes, Arusha</p>
+  </header>
+  <div class="w3-container w3-padding-32">
+    <p>This is an illustrative OWL ontology for Makonde mask culture. It is not an authoritative ethnographic source, it is a demonstration that Description Logic can express ritual meaning that schema.org cannot.</p>
+
+    <h2>Classes</h2>
+<ul class="w3-ul w3-bordered">
+  <li><b>makonde:MakondePeople</b> — Bantu people of East Africa, woodcarving, Mapiko, matrilineal</li>
+  <li><b>makonde:MakondeLanguage</b> — Chimakonde, Bantu language, Niger-Congo</li>
+  <li><b>makonde:MakondeReligion</b> — Animist, Nnungu + ancestors + spirits</li>
+  <li><b>makonde:Jando</b> — Male initiation: circumcision, teaching, Mapiko dance</li>
+  <li><b>makonde:Unyago</b> — Female initiation: teaching, dance, passage to womanhood</li>
+  <li><b>makonde:Nnungu</b> — Creator God, distant, reached through ancestors</li>
+  <li><b>makonde:AncestorSpirit</b> — The dead are not gone, they protect and guide</li>
+  <li><b>makonde:Sheitani</b> — Wild nature spirit, carved as Sheitani figure</li>
+  <li><b>makonde:Mapiko</b> — Most Sacred Mask, helmet mask, ancestor made alive in dance</li>
+  <li><b>makonde:Woodcarving</b> — Mapiko, Sheitani, Ujamaa — tree of life</li>
+  <li><b>makonde:HumanCommunity</b> / <b>makonde:Language</b> / <b>makonde:Country</b> / <b>makonde:CulturalCenter</b> / <b>makonde:Homeland</b> / <b>makonde:Religion</b> / <b>makonde:InitiationSociety</b></li>
+  <li><b>makonde:CreatorGod</b> / <b>makonde:Spirit</b> / <b>makonde:NatureSpirit</b> / <b>makonde:Mask</b></li>
+  <li><b>makonde:MakondePlateau</b> — Original homeland, above Ruvuma River</li>
+  <li><b>makonde:MostSacred</b> — Sacredness value</li>
+</ul>
+
+<h2>Object Properties</h2>
+<ul class="w3-ul w3-bordered">
+  <li><b>makonde:livesIn</b> — MakondePeople lives in Tanzania, Mozambique, Kenya</li>
+  <li><b>makonde:speaks</b> — MakondePeople speaks MakondeLanguage</li>
+  <li><b>makonde:hasHomeland</b> — Has homeland MakondePlateau</li>
+  <li><b>makonde:hasCenter</b> / <b>makonde:hasCity</b> / <b>makonde:hasRegion</b> — Mtwara, Mueda, MakondePlateau</li>
+  <li><b>makonde:practices</b> — Practices MakondeReligion, Jando, Unyago</li>
+  <li><b>makonde:believesIn</b> — Believes in Nnungu</li>
+  <li><b>makonde:honors</b> — Honors AncestorSpirit</li>
+  <li><b>makonde:isSacredTo</b> — Mapiko is sacred to MakondePeople</li>
+  <li><b>makonde:isUsedIn</b> — Mapiko is used in Jando</li>
+  <li><b>makonde:embodies</b> — Mapiko embodies AncestorSpirit</li>
+  <li><b>makonde:hasSacredness</b> — Has sacredness MostSacred</li>
+  <li><b>makonde:isArtOf</b> — Woodcarving is art of MakondePeople</li>
+</ul>
+
+    <h2>OWL — Turtle</h2>
+    <pre class="w3-code">
+@prefix makonde: &lt;https://w3id.org/radest-makonde#&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+
+# Who are Makonde people?
+
+makonde:MakondePeople a owl:Class ;
+    rdfs:label "Makonde People"@en ;
+    rdfs:comment "A Bantu people of East Africa, famous worldwide for woodcarving, Mapiko masks, and initiation dances. Matrilineal society."@en ;
+    rdfs:subClassOf makonde:HumanCommunity .
+
+makonde:MakondeLanguage a owl:Class ;
+    rdfs:label "Makonde Language"@en ;
+    rdfs:comment "Chimakonde, a Bantu language, Niger-Congo family. Spoken in Tanzania and Mozambique."@en ;
+    rdfs:subClassOf makonde:Language .
+
+# Where are they from?
+
+makonde:EastAfrica a owl:Class ;
+    rdfs:label "East Africa"@en .
+
+makonde:Tanzania a makonde:Country ;
+    rdfs:label "Tanzania"@en ;
+    makonde:hasRegion makonde:MakondePlateau ;
+    makonde:hasCity makonde:Mtwara .
+
+makonde:Mozambique a makonde:Country ;
+    rdfs:label "Mozambique"@en ;
+    makonde:hasCity makonde:Mueda .
+
+makonde:Kenya a makonde:Country ;
+    rdfs:label "Kenya"@en ;
+    rdfs:comment "Smaller Makonde communities migrated to Kenya."@en .
+
+makonde:MakondePlateau a makonde:Homeland ;
+    rdfs:label "Makonde Plateau"@en ;
+    rdfs:comment "The original homeland, on the border of Tanzania and Mozambique, above the Ruvuma River. The place where Makonde identity was born."@en .
+
+makonde:Mtwara a makonde:CulturalCenter ;
+    rdfs:label "Mtwara"@en ;
+    rdfs:comment "Main Makonde city in Tanzania, on the Indian Ocean coast."@en .
+
+makonde:Mueda a makonde:CulturalCenter ;
+    rdfs:label "Mueda"@en ;
+    rdfs:comment "Main Makonde center in Mozambique, on the Makonde Plateau."@en .
+
+makonde:MakondePeople makonde:livesIn makonde:Tanzania , makonde:Mozambique , makonde:Kenya ;
+    makonde:speaks makonde:MakondeLanguage ;
+    makonde:hasHomeland makonde:MakondePlateau ;
+    makonde:hasCenter makonde:Mtwara , makonde:Mueda .
+
+
+# What is Makonde religion?
+
+makonde:MakondeReligion a owl:Class ;
+    rdfs:label "Makonde Religion"@en ;
+    rdfs:comment "Traditional animist religion, centered on ancestors, spirits, and Nnungu, the Creator God. Islam and Christianity came later, but ancestor veneration remains."@en ;
+    rdfs:subClassOf makonde:Religion .
+
+makonde:Nnungu a makonde:CreatorGod ;
+    rdfs:label "Nnungu"@en ;
+    rdfs:comment "The Creator God, distant and powerful. People reach him through ancestors and spirits."@en .
+
+makonde:AncestorSpirit a owl:Class ;
+    rdfs:label "Ancestor Spirit"@en ;
+    rdfs:comment "The dead are not gone. Ancestors protect, guide, and punish. Masks and dances keep them alive."@en ;
+    rdfs:subClassOf makonde:Spirit .
+
+makonde:Sheitani a owl:Class ;
+    rdfs:label "Sheitani Spirit"@en ;
+    rdfs:comment "Wild, powerful nature spirits, often carved as Sheitani figures — strange, humorous, frightening. They live in forest, water, and dreams."@en ;
+    rdfs:subClassOf makonde:NatureSpirit .
+
+makonde:Jando a owl:Class ;
+    rdfs:label "Jando"@en ;
+    rdfs:comment "Male initiation: circumcision, teaching, and Mapiko dance. Boys become men."@en ;
+    rdfs:subClassOf makonde:InitiationSociety .
+
+makonde:Unyago a owl:Class ;
+    rdfs:label "Unyago"@en ;
+    rdfs:comment "Female initiation: teaching, dance, and passage to womanhood, complementary to Jando."@en ;
+    rdfs:subClassOf makonde:InitiationSociety .
+
+makonde:MakondePeople makonde:practices makonde:MakondeReligion , makonde:Jando , makonde:Unyago ;
+    makonde:believesIn makonde:Nnungu ;
+    makonde:honors makonde:AncestorSpirit .
+
+# The mask
+
+makonde:Mapiko a owl:Class ;
+    rdfs:label "Mapiko Mask"@en ;
+    rdfs:comment "The famous Makonde helmet mask, worn in dance on the head. It is not decoration — it IS the ancestor, the spirit, made alive in dance."@en ;
+    rdfs:subClassOf makonde:Mask ;
+    makonde:isSacredTo makonde:MakondePeople ;
+    makonde:isUsedIn makonde:Jando ;
+    makonde:embodies makonde:AncestorSpirit ;
+    makonde:hasSacredness makonde:MostSacred .
+
+makonde:Woodcarving a owl:Class ;
+    rdfs:label "Woodcarving"@en ;
+    rdfs:comment "Makonde carving is world-famous. From Mapiko masks to Sheitani figures to Ujamaa — the tree of life, many bodies in one."@en ;
+    makonde:isArtOf makonde:MakondePeople .
+    </pre>
+
+    <p class="w3-small w3-opacity">License: CC BY 4.0 — Please cite: Radoslav Ganev (2026) Makonde Ontology, w3id.org/radest-makonde</p>
+  </div>
+</div>
+</body>
+</html>
