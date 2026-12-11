@@ -94,10 +94,10 @@ export default function OntologyQAN3() {
   }
 
   return (
-    <div>
-      <p>This is an example of a knowledge base.The answers below were not written by hand. They are retrieved in real time from the ontology senufo.ttl.</p>
+    <div className="rounded-2xl p-5 my-8! border border-slate-200 dark:border-slate-600 shadow-md dark:shadow-black/50">
+      <p>The answers below were not written by hand. They are retrieved in real time from the ontology senufo.ttl.</p>
       {questions.map((qq) => (
-        <div key={qq} style={{ marginBottom: '1rem' }}>
+        <div key={qq}>
           <strong>{qq}</strong>
           <p>{stores ? answerWithContext(qq) : 'Loading...'}</p>
         </div>
@@ -105,3 +105,4 @@ export default function OntologyQAN3() {
     </div>
   );
 }
+

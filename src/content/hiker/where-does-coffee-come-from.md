@@ -86,7 +86,9 @@ The book calls it “a pragmatically creative process,” not copy-and-paste. Th
 3. Ajami was erased, then preserved by those who erased it:<br />
 Many Ajami documents were lost in Portuguese lootings 1500–1700. During the colonial era, Germans and English “derailed the use of Ajami by introducing and enforcing the use of the roman script.” Today Ajami survives in limited use in Zanzibar and Pemba. Most surviving manuscripts are now in colonial collections — Taylor, Hichens, Werner, Knappert, Whiteley, Allen — at Dar es Salaam and SOAS, London.
 
-Download [The Story of Swahili](https://ohioopen.library.ohio.edu/oupress/20/) legally.
+>The Story of Swahili calls for a reevaluation of the widespread but fallacious assumption that cultural superiority, military conquest, and economic dominance determine a language’s prosperity. This sweeping history gives a vibrant, living language its due, highlighting its nimbleness from its beginnings to its place today in the fast-changing world of global communication.
+
+Download [The Story of Swahili](https://ohioopen.library.ohio.edu/oupress/20/) free and legally.
 
 [Ester](mailto:ester@rades.top) & [Radoslav](https://radoslav.xyz/)
 

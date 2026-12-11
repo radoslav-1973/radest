@@ -115,15 +115,34 @@ Permanent IDs (ttls):<br />
 https://w3id.org/radest-senufo <br />
 https://w3id.org/radest-makonde
 
-### Notation3 (N3) and Comunica
+### Notation3, Comunica and EYE
+
+A knowledge base does not have to be Mission: Impossible (OWL Full). Start with [Notation3](https://notation3.org/), grow to [Comunica](https://comunica.dev/docs/), and when deduction is a must, use [EYE](https://eyereasoner.github.io/eye/).
 
 <SenufoN3 client:load />
 
-[View senufo.ttl](/ontology/senufo/senufo.ttl)
+| **Feature** | **Notation3** | **Comunica** | **eyereasoner** | **eyeling** |
+| --- | --- | --- | --- | --- |
+| What it is | Parser + in-memory store | SPARQL engine | Real EYE, Prolog via WebAssembly | Compact N3 reasoner in pure JS |
+| Install with npm | `npm install n3` | `npm install @comunica/query-sparql` | `npm install eyereasoner` | `npm install eyeling` |
+| Import | `import { Parser, Store } from 'n3'` | `import { QueryEngine } from '@comunica/query-sparql'` | `import { n3reasoner } from 'eyereasoner'` | `import { reason } from 'eyeling'` |
+| Node support | Yes, best | Yes | Yes, Node 18+ | Yes, Node, CLI, `npx eyeling` |
+| Astro support | Yes, `client:load` or SSR | Yes, but needs `client:load` + absolute URL | Yes, only `client:load`, no SSR, WASM is heavy | Yes, `client:load` or SSR, light |
+| React support | Yes, `useEffect` + `useState` | Yes, `useEffect`, dynamic `import()` | Yes, but only with dynamic `await import('eyereasoner')` on click | Yes, direct import in React |
+| Bundle size | Tiny, ~100 KB | Large, ~1-2 MB | Huge, several MB WASM | Small, dependency-light |
+| Speed | Instant | Slower, engine startup | Slowest, WASM startup | Fast, almost like N3.js |
+| Query style | `store.getQuads(s, p, null)` | `SELECT ?x WHERE { ... }` | `n3reasoner(data, query)` | `reason(n3String)` |
+| SPARQL support | No | Yes, full SPARQL 1.1 | No, uses N3 rules | No, uses N3 rules |
+| Inference | None, you write the logic | Limited, RDFS via `*`, `OPTIONAL` | Yes, full, rules + OWL 2 RL | Yes, full N3 rules, forward + backward, with proofs |
+| Example inference | You code `subClassOf` yourself | `?x rdfs:subClassOf* ?y` | `{ ?x a :Spirit } => { ?x a :SacredBeing }` | Same rule, plus `proof: true` |
+| Relative URL `/ontology/...` | Yes, `fetch()` | No, needs absolute URL | Yes, if you `fetch()` first | Yes, if you `fetch()` first |
+| Best for | Simple Q&A on a website | Complex research queries | 100% EYE compatible, offline research | Inference in browser, demos |
 
-[Learn Notation3](https://notation3.org/)
+**In short:**
 
-[Learn Comunica](https://comunica.dev/docs/)
+- **N3.js** looks up facts. It parses .ttl into triples and lets you look them up.
+- **Comunica** asks SPARQL. Powerful, standard, but heavy. It can simulate some inference with `*` and `OPTIONAL`, but it does not reason by itself by default.
+- **EYE** performs forward and backward chaining along Euler paths. You give it rules like `{ ?x a :Spirit } => { ?x :isSacred true }` and it creates new triples for you.
 
 ### Post Script — December 6, 2026
 
@@ -156,8 +175,5 @@ Schema.org vocabulary, [JSON-LD](https://schema.org/)
 
 Read also [The Name of the Mountain Flower](/blog/tech/the-name-of-the-mountain-flower) – an article on semantics and semiotics.
 
-See also [Cultural Diversity in Tanzania](/blog/hiker/cultural-diversity) – a short story on tribes, temples, and songs
-
-
-
+See also [Astro](/blog/tech/full-stack-web-framework) – short presentation about Astro as a full-stack web framework
 
