@@ -18,7 +18,7 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/react": "^7.1.10",
-    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/sitemap": "^3.7.8",
     "@astrojs/svelte": "^9.1.7",
     "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/eb-garamond": "^5.3.1",
@@ -27,7 +27,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "astro-leaflet": "^1.12.0",
     "fuse.js": "^7.5.0",
     "lucide-svelte": "^1.0.1",
@@ -45,7 +45,7 @@
     "esbuild@0.28.2": true
   },
   "devDependencies": {
-    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
     "@lucide/svelte": "^1.89.0",
     "@types/geojson": "^7946.0.16",
     "clsx": "^2.1.1",

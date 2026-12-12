@@ -123,7 +123,8 @@
 }
 
 html {
-  -webkit-text-size-adjust: 100%;
+  -webkit-text-size-adjust: auto;
+  text-size-adjust: auto;
   scroll-behavior: smooth;
   /* Reserve the scrollbar gutter so the layout never shifts sideways when a page
      grows tall enough to scroll, or when the mobile menu locks body scrolling
@@ -1823,6 +1824,25 @@ html[data-theme="dark"] table tr:nth-child(even) {
 }
 html[data-theme="light"] table tr:nth-child(even) {
     background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Pinned first column (scrolling is not allowed) */
+table th:first-child,
+table td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+}
+
+/* Even rows: same --bg + 2% tint, so it matches the rest of the row */
+html[data-theme="light"] table tr:nth-child(even) td:first-child {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.02);
+}
+
+html[data-theme="dark"] table tr:nth-child(even) td:first-child {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1000px rgba(255, 255, 255, 0.02);
 }
 
 dialog[open]:modal {
