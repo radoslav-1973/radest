@@ -77,6 +77,8 @@ const title = "Hello from Astro!";
 
 ## Key Architectural Differences
 
+<div class="pin-first-column">
+
 | Feature             | React / Vue / Svelte / Solid         | Astro                                      |
 | --------------      | ------------------------------------ | -----------------------------------------  |
 | Primary Focus       | UI Component State & Rendering       | Routing, Performance & Orchestration       |
@@ -84,6 +86,7 @@ const title = "Hello from Astro!";
 | Hydration Model     | Hydrates the whole page/tree         | Islands Architecture (partial hydration)   |
 | Multi-Framework Use | Locked into one framework ecosystem  | Can host React, Vue, Svelte, etc. together |
 
+</div>
 
 > Think of Astro as a meta-framework, integrator and performance compiler. It gives you a complete web-framework 
 > experience while acting as a glue tool that uses those UI engines selectively to output the smallest possible

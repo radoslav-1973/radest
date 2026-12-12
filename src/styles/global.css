@@ -1827,20 +1827,20 @@ html[data-theme="light"] table tr:nth-child(even) {
 }
 
 /* Pinned first column (scrolling is not allowed) */
-table th:first-child,
-table td:first-child {
+.pin-first-column table th:first-child,
+.pin-first-column table td:first-child {
   position: sticky;
   left: 0;
   background: var(--bg);
 }
 
 /* Even rows: same --bg + 2% tint, so it matches the rest of the row */
-html[data-theme="light"] table tr:nth-child(even) td:first-child {
+html[data-theme="light"] .pin-first-column table tr:nth-child(even) td:first-child {
   background: var(--bg);
   box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.02);
 }
 
-html[data-theme="dark"] table tr:nth-child(even) td:first-child {
+html[data-theme="dark"] .pin-first-column table tr:nth-child(even) td:first-child {
   background: var(--bg);
   box-shadow: inset 0 0 0 1000px rgba(255, 255, 255, 0.02);
 }

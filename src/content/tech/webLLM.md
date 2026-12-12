@@ -69,6 +69,7 @@ WebGPU is available only in secure contexts, so `navigator.gpu` is available on 
 
 WebLLM supports several model families, including Llama, Phi, Gemma, Mistral, Qwen, and DeepSeek-derived models; the exact available list changes with the library version.
 
+<div class="pin-first-column">
 
 | Model family | Typical use | Strengths | Trade-offs |
 | :-- | :-- | :-- | :-- |
@@ -79,12 +80,15 @@ WebLLM supports several model families, including Llama, Phi, Gemma, Mistral, Qw
 | **Mistral** | Fast chat and lightweight generation | Efficient inference; practical for local tools | May need careful prompting for structured tasks |
 | **DeepSeek-R1** | Reasoning-style responses | Can produce more deliberate reasoning traces | Slower and more verbose; not ideal for low-end phones |
 
+</div>
+
 For a browser app, a practical default is a **1.5B–3B instruct model with 4-bit quantization**. WebLLM’s own guidance maps roughly 1.5B models to devices with under 2 GB VRAM, 3B models to around 2 GB, and 8B models to 4 GB or more.
 
 ## Browser and mobile support
 
 WebGPU support is the decisive requirement. Chromium browsers currently provide the most dependable experience, while Safari and Firefox support varies by platform and version.
 
+<div class="pin-first-column">
 
 | Platform | Browser | WebGPU status | WebLLM practicality |
 | :-- | :-- | :-- | :-- |
@@ -98,6 +102,8 @@ WebGPU support is the decisive requirement. Chromium browsers currently provide 
 | Android | Chrome 121+ | Supported | Works on capable phones; prefer 1B–3B models |
 | Android | Firefox | Less consistent | Avoid as the primary target |
 | Any platform | Browsers without WebGPU | Not supported for local inference | Use a server-backed fallback |
+
+</div>
 
 Chrome and Edge have shipped WebGPU since version 113 on Windows, macOS, and ChromeOS; Android Chrome has supported it since version 121. Firefox support arrived later and remains more platform-dependent, while Safari’s support is newer and can behave differently from Chromium in some GPU operations.
 
@@ -217,11 +223,15 @@ This design turns WebLLM from a novelty into a useful local assistant: the LLM h
 
 GSM8K contains short narrative problems that require models to decompose the prompt, carry out intermediate calculations, and produce a final numeric answer. The tasks are intentionally simple for humans but challenging for models that lack scratchpad reasoning or accurate arithmetic.
 
+<div class="pin-first-column">
+
 | Model | Download | Official GSM8K* | In-browser (WebLLM, quantized) |
 | :--- | :--- | :--- | :--- |
 | Llama 3.2 1B | ~800MB | 44% | ~39% |
 | Phi 3.5 Mini 3.8B | ~2GB | 86% | ~82% |
 | Qwen2.5-1.5B | ~1GB | 66% | ~61% |
+
+</div>
 
 \* Official GSM8K or BF16 on data-center GPU, 5-shot CoT, via lm-eval-harness. 
 In-browser (WebLLM), 4-bit quantized (Q4), 0-shot, on phone/laptop GPU.

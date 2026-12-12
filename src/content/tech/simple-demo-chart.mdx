@@ -6,6 +6,7 @@ tags: ['Zod', 'TypeScript', 'Recharts', 'React', 'Astro']
 ---
 
 import TestRadar from "../../components/TestRadar";
+import PinFirstColumn from '../../components/PinFirstColumn.astro';
 
 The idea for the article came to me whilst I was playing around with the demo version of [Recharts](https://recharts.github.io/en-US/examples/). Comparing the marks of several students in certain subjects is actually a very easy task. What if our data is more extensive, including: one or more schools with different subjects?!
 
@@ -126,12 +127,16 @@ export const radarData = subjectCategories.map((category) => {
 
 Now adding a student means updating the source data. The chart data and component update automatically.
 
+<PinFirstColumn>
+
 | Layer | Responsibility | Example |
 | --- | --- | --- |
 | Source data | Domain truth: students, categories, grades | `subjectGrades` |
 | Derived data | Shape required by the chart library | `radarData`, `series` |
 | UI component | Rendering and interaction | `RadarChart`, tooltips, modal |
 | Validation | Trust boundary between file/API and application | Zod schema |
+
+</PinFirstColumn>
 
 ## TypeScript catches compile-time errors
 
@@ -314,6 +319,8 @@ export const radarData = validatedCategories.map((category) => {
 
 This creates a deliberate validation policy:
 
+<PinFirstColumn>
+
 | Invalid input | Behavior | User experience |
 | --- | --- | --- |
 | Missing required structure | Fail fast | Clear build/runtime error |
@@ -321,6 +328,8 @@ This creates a deliberate validation policy:
 | Number below 0 | Clamp to 0 and warn | Chart remains visible |
 | Number above 100 | Clamp to 100 and warn | Chart remains visible |
 | Non-numeric value | Clamp to 0 and warn | Chart remains visible |
+
+</PinFirstColumn>
 
 The important distinction is that clamping does not modify the JSON file. It creates a cleaned in-memory copy for rendering, while the warning explains what was adjusted.
 
@@ -399,12 +408,16 @@ function SubjectTooltip({
 }
 ```
 
+<PinFirstColumn>
+
 | UI element | Purpose |
 | --- | --- |
 | Radar polygons | Show the overall scores profile |
 | Custom tooltip | Show exact values for the selected category |
 | Legend | Identify each students’s color |
 | Warning modal | Explain data adjustments without hiding the chart |
+
+</PinFirstColumn>
 
 The modal uses the native `<dialog>` element and `showModal()`. It opens only when validation warnings exist and closes with an accessible **OK** button.
 
