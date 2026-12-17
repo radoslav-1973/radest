@@ -1777,9 +1777,7 @@ html[data-theme="light"] pre.astro-code::-webkit-scrollbar-thumb {
     background-color: rgba(0, 0, 0, 0.15);
 }
 
-
 /* ---------- Horizontal scrolling for markdown tables ---------- */
-
 
 /* Make the table to behave like a block that can be collapsed */
 table {
@@ -1880,8 +1878,7 @@ dialog[open]:modal {
   color: #e5e7eb;
 }
 
-
-
+/* Leaflet map */
 .leaflet-container .leaflet-tile,
 .leaflet-container .leaflet-overlay-pane svg {
   max-width: none !important;
@@ -1896,3 +1893,112 @@ dialog[open]:modal {
   max-width: none !important;
   max-height: none !important;
 }
+
+/* ===== N3 Eyeling - design separated from functionality ===== */
+.n3-card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; background: #fff; color: #111; text-align: center; }
+.n3-group { margin: 6px 0 12px; text-align: center; }
+.n3-group-title { font-weight: 700; display: block; margin-bottom: 6px; }
+.n3-info-box { width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; margin-top: 12px; padding: 12px; border-radius: 8px; text-align: center; }
+.n3-bro-box { background: #fff7e6; color: #111; }
+.n3-go-box, .n3-go-inner { background: #eef6ff; color: #111; }
+.n3-go-inner { margin-top: 12px; padding: 12px; border-radius: 8px; }
+.n3-output-pre { background: #f6f6f6; color: #111; padding: 12px; overflow-x: auto; min-height: 120px; text-align: left; margin-left: auto; margin-right: auto; max-width: 900px; }
+.n3-sparql-textarea { width: 100%; max-width: 900px; font-family: monospace; padding: 8px; margin-top: 6px; margin-left: auto; margin-right: auto; display: block; background: #fff; color: #111; text-align: left; }
+.n3-main-textarea { width: 100%; font-family: monospace; padding: 12px; }
+.n3-error { color: #b00020; white-space: pre-wrap; }
+.n3-row { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 16px; flex-wrap: wrap; }
+.n3-small { margin: 6px 0; font-size: 13px; }
+.n3-section-mt { margin-top: 12px; text-align: center; }
+.n3-btn-mt { margin-top: 6px; }
+
+/* Drop-down menu - replaces old button group */
+.n3-select {
+  width: 100%; max-width: 420px; margin-left: auto; margin-right: auto; display: block;
+  background: #fff; color: #111; border: 1px solid #111;
+  padding: 10px 12px; border-radius: 8px; cursor: pointer;
+  font-size: 15px; font-weight: 600; text-align: center;
+}
+
+/* Buttons - action buttons only, not example picker */
+.n3-btn { background: #fff; color: #111; border: 1px solid #111; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.n3-btn-primary { background: #14532d; color: #ffffff; border: 1px solid #14532d; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+
+/* CodeMirror - centered box, code stays left-aligned */
+.n3-card .CodeMirror { margin-left: auto; margin-right: auto; max-width: 900px; text-align: left; }
+.n3-card label { display: block; text-align: center; }
+
+/* The line with the cursor */
+.CodeMirror-activeline-background { background: rgba(59, 130, 246, 0.12) !important; }
+.CodeMirror-activeline-gutter { background: rgba(59, 130, 246, 0.12) !important; color: #1d4ed8; font-weight: bold; }
+
+/* Make the dot gutter wider */
+.CodeMirror-gutters { padding-right: 4px; }
+.CodeMirror-gutter.my-gutter { width: 22px !important; min-width: 22px; }
+
+/* Center the dot inside its gutter */
+.my-dot {
+  color: #cbd5e1; /* grey = exists, did not fire */
+  font-size: 10px; line-height: 1; text-align: center; width: 100%;
+  padding-right: 6px; box-sizing: border-box;
+}
+.my-dot-fired {
+  color: #dc2626; /* red = fired, explains the output */
+  font-size: 10px; line-height: 1; text-align: center; width: 100%;
+  padding-right: 6px; box-sizing: border-box;
+}
+
+/* ===== Play modals - same tested pattern as mountain adviser app ===== */
+/* Your existing rule dialog[open]:modal stays above, this adds backdrop + box */
+.play-modal {
+  border: none; padding: 0; max-width: 620px; width: calc(100% - 2rem);
+  border-radius: 12px; background: var(--bg); color: var(--fg);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Links inside About modal */
+.play-modal-box a {
+  color: #0b5cff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.play-modal-box a:hover {
+  color: #0842b8;
+  text-decoration-thickness: 2px;
+}
+
+.play-modal-box a:visited {
+  color: #6a1b9a;
+}
+
+.play-modal-box a:focus-visible {
+  outline: 2px solid #0b5cff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.play-modal::backdrop { background: rgba(14, 14, 13, 0.6); }
+.play-modal-box { padding: 1.25rem; text-align: left; }
+.play-modal-box h2 { margin-top: 0; font-family: var(--serif-display); }
+.play-modal-box p, .play-modal-box li { text-align: left; }
+.play-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+.play-title { font-size: 1.75rem; margin: 0; white-space: nowrap; font-family: var(--serif-display); }
+.play-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.play-btn { padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; cursor: pointer; font: inherit; font-size: 0.9rem; color: inherit; margin-top: 12px; }
+.play-btn-primary { font-weight: 600; }
+@media (max-width: 600px) {
+  .play-title { font-size: 1.05rem; }
+  .play-btn { padding: 0.3rem 0.55rem; font-size: 0.85rem; }
+}
+
+/* Dark mode for N3 - uses data-theme only, like the rest of your site */
+:root[data-theme='dark'] .n3-card { background: #272822; color: #f8f8f2; border-color: #3e3d32; }
+:root[data-theme='dark'] .n3-bro-box { background: #3a2e12; color: #ffe9a8; }
+:root[data-theme='dark'] .n3-go-box, :root[data-theme='dark'] .n3-go-inner { background: #16283d; color: #cfe6ff; }
+:root[data-theme='dark'] .n3-btn { background: #222; color: #eee; border-color: #eee; }
+:root[data-theme='dark'] .n3-btn-primary { background: #1e7a3c; color: #eaffef; border-color: #1e7a3c; }
+:root[data-theme='dark'] .n3-output-pre { background: #222; color: #eee; }
+:root[data-theme='dark'] .n3-sparql-textarea { background: #222; color: #eee; }
+:root[data-theme='dark'] .n3-select { background: #222; color: #eee; border-color: #eee; }
+:root[data-theme='dark'] .play-modal { background: #272822; color: #f8f8f2; }

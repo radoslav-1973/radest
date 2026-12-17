@@ -27,8 +27,10 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "astro-leaflet": "^1.12.0",
+    "codemirror": "^5.65.21",
+    "eyeling": "^2.35.32",
     "fuse.js": "^7.5.0",
     "lucide-svelte": "^1.0.1",
     "maplibre-gl": "^6.22.0",
@@ -42,11 +44,13 @@
     "zod": "^4.6.7"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "classic-level@3.0.0": true
   },
   "devDependencies": {
     "@fontsource-variable/inter": "^5.3.2",
     "@lucide/svelte": "^1.89.0",
+    "@types/codemirror": "^5.60.18",
     "@types/geojson": "^7946.0.16",
     "clsx": "^2.1.1",
     "pagefind": "^1.6.0",

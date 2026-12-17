@@ -45,4 +45,5 @@ export const social = {
   instagram: 'https://www.instagram.com/radoslav_1973',
   linkedin: 'https://www.linkedin.com/in/radoslav73',
   github: 'https://github.com/radoslav-1973',
+  gitlab: 'https://gitlab.com/radoslav-1973',
 };
