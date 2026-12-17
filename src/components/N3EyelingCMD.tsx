@@ -232,9 +232,9 @@ export default function N3EyelingCM() {
         />
       </label>
       <div className="n3-row">
-        <button type="button" onClick={run} className="n3-btn-primary">Apply rules</button>
-        <span>{status} {timeMs !== null && <>- <strong>{timeMs.toFixed(1)} ms</strong> in browser, no server</>}</span>
+        <button type="button" onClick={run} className="n3-btn-primary n3-btn-small">Apply rules</button>
       </div>
+      <span>{status} {timeMs !== null && <>- <strong>{timeMs.toFixed(1)} ms</strong></>}</span>
       {error && <pre className="n3-error">{error}</pre>}
       <label>
         <pre className="n3-output-pre">{output || 'Click Apply rules.'}</pre>
