@@ -60,10 +60,19 @@ export default function N3EyelingCM() {
         setInput(cm.getValue());
       });
       function isDark() {
-        return document.documentElement.classList.contains('dark')
-          || document.documentElement.getAttribute('data-theme') === 'dark'
-          || window.matchMedia('(prefers-color-scheme: dark)').matches;
-      }
+  	const el = document.documentElement;
+  	// Explicit site theme must wins
+  	if (el.classList.contains('dark')) return true;
+  	if (el.classList.contains('light')) return false;
+
+  	const attr = el.getAttribute('data-theme');
+  	if (attr === 'dark') return true;
+  	if (attr === 'light') return false;
+
+  	// Only if site has no explicit theme, fall back to OS mode
+  	return window.matchMedia('(prefers-color-scheme: dark)').matches;
+	}
+	
       function applyCmTheme() {
         if (cm) cm.setOption('theme', isDark() ? 'material-darker' : 'eclipse');
       }
