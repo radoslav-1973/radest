@@ -13,6 +13,7 @@ import Layout from "../layouts/Layout.astro";
   	<button class="play-btn" data-open="about-modal" data-tooltip="About" aria-label="About">?</button>
 	<button class="play-btn" data-open="comment" data-tooltip="Comment" aria-label="Comment">#</button>
 	<button class="play-btn" data-open="version" data-tooltip="Version" aria-label="Version">v</button>
+	<button class="play-btn" data-open="puzzle" data-tooltip="Puzzle" aria-label="Puzzle">🦓</button>
   </div>
 </header>
 
@@ -23,20 +24,20 @@ import Layout from "../layouts/Layout.astro";
     <h2>What is this?</h2>
     <p>
       <a href="https://notation3.org/" target="_blank" rel="noopener">Notation3</a>
-      (N3) is a language for natively building and reasoning over semantic Knowledge Graphs. 
-      Since N3 is a superset of the Resource Description Framework (RDF), 
+      (N3) is a language for natively building and reasoning over semantic Knowledge Graphs.
+      Since N3 is a superset of the Resource Description Framework (RDF),
       it directly operates in the realm of semantic Knowledge Graphs.
     </p>
     <p>
       <a href="https://eyereasoner.github.io/eyeling/" target="_blank" rel="noopener">Eyeling</a>
-      is a compact Notation3 reasoner implemented in JavaScript. It accepts facts and rules 
-      written in N3-style syntax, computes the logical consequences of those rules, and emits 
-      newly derived results. 
+      is a compact Notation3 reasoner implemented in JavaScript. It accepts facts and rules
+      written in N3-style syntax, computes the logical consequences of those rules, and emits
+      newly derived results.
     </p>
     <p>
       <a href="https://codemirror.net/" target="_blank" rel="noopener">CodeMirror</a>
-      is a code editor component for the web. It can be used in websites to implement a 
-      text input field with support for many editing features, and has a rich programming 
+      is a code editor component for the web. It can be used in websites to implement a
+      text input field with support for many editing features, and has a rich programming
       interface to allow further extension.
     </p>
     <button class="play-btn">Close</button>
@@ -60,7 +61,7 @@ import Layout from "../layouts/Layout.astro";
       when data is spread across many owners.
     </p>
     <p>
-      N3 also deliberately limits negation to scoped negation-as-failure, because the Web is open 
+      N3 also deliberately limits negation to scoped negation-as-failure, because the Web is open
       and no knowledge base is ever complete. That is the opposite of the relational closed-world assumption.
     </p>
     <button class="play-btn">Close</button>
@@ -70,10 +71,61 @@ import Layout from "../layouts/Layout.astro";
 <dialog id="version" class="play-modal">
   <form method="dialog" class="play-modal-box">
     <h2>What's new</h2>
+    <p><strong>v1.1.0 — 19 Dec 2026</strong></p>
+    <ul>
+      <li>New: Proof (in detail) and Summary</li>
+      <li>Fixed: The hint dots now correctly indicate which rules were activated during the proof,
+          and the tooltip specifies how many times each one was used</li>
+    </ul>
     <p><strong>v1.0 — 16 Dec 2026</strong></p>
     <ul>
       <li>First public version</li>
     </ul>
+    <button class="play-btn">Close</button>
+  </form>
+</dialog>
+
+<dialog id="puzzle" class="play-modal">
+  <form method="dialog" class="play-modal-box">
+    <h2>About the puzzle</h2>
+    <p>
+        It's usually called the Zebra Puzzle or Einstein's Riddle.
+    </p>
+    <p>
+        First known print version was in Life International magazine, 1962 — 7 years after
+        Einstein died in 1955. There's zero evidence Einstein ever wrote it.
+    </p>
+    <p>
+        Nobody found it in his papers, letters, or notebooks. No one who knew him ever mentioned it.
+        Someone at some point just slapped his name on it because "Einstein made this as a kid" sounds
+        way cooler than "some magazine editor made this. Einstein did love logic puzzles as a kid, and
+        he was interested in logic. So, the story is plausible enough to stick. And once a puzzle gets
+        a famous name, nobody checks.
+    </p>
+    <p>
+        Most people get it in 20-30 min with a grid — it's not genius-level, it's just patience.
+    </p>
+    <p>
+        The classic description:
+    </p>
+    <p>
+        There are 5 houses in five different colors. In each house lives a person with a different nationality.
+        These five owners drink a certain type of beverage, smoke a certain brand of cigar and keep a certain pet.
+        No owners have the same pet, smoke the same brand of cigar or drink the same beverage.
+    </p>
+    <p>
+        The Englishman lives in the red house. The Swede keeps dogs as pets. The Dane drinks tea. The green house
+        is on the left of the white house. The green house's owner drinks coffee. The person who smokes Pall Mall
+        rears birds. The owner of the yellow house smokes Dunhill. The man living in the center house drinks milk.
+        The Norwegian lives in the first house. The man who smokes Blends lives next to the one who keeps cats.
+        The man who keeps horses lives next to the man who smokes Dunhill. The owner who smokes Blue Master drinks beer.
+        The German smokes Prince. The Norwegian lives next to the blue house. The man who smokes Blends has a neighbor
+        who drinks water.
+    </p>
+    <p>
+        The question is: Who owns the zebra?
+    </p>
+
     <button class="play-btn">Close</button>
   </form>
 </dialog>

@@ -6,6 +6,102 @@ import 'codemirror/theme/eclipse.css';
 import 'codemirror/mode/turtle/turtle';
 import 'codemirror/addon/selection/active-line';
 
+function findMatchingBrace(input: string, start: number, startLine: number): { end: number; endLine: number } {
+  let depth = 0;
+  let line = startLine;
+  let i = start;
+  let inString = false;
+  let stringQuote = '';
+  let escaped = false;
+
+  while (i < input.length) {
+    const c = input[i];
+
+    // # comment — skip to end of line (only when not in string)
+    if (!inString && c === '#') {
+      while (i < input.length && input[i] !== '\n') i++;
+      continue;
+    }
+
+    // String start / end: " ... " or ' ... '
+    if (!inString && (c === '"' || c === "'")) {
+      // """ long string? treat as " for simplicity, the \" escape logic still works
+      inString = true;
+      stringQuote = c;
+      i++;
+      continue;
+    }
+    if (inString) {
+      if (escaped) { escaped = false; i++; continue; }
+      if (c === '\\') { escaped = true; i++; continue; }
+      if (c === '\n') line++;
+      if (c === stringQuote) { inString = false; }
+      i++;
+      continue;
+    }
+
+    if (c === '\n') line++;
+    if (c === '{') depth++;
+    if (c === '}') {
+      depth--;
+      if (depth === 0) return { end: i, endLine: line };
+    }
+    i++;
+  }
+  return { end: -1, endLine: line };
+}
+
+function parseRules(input: string): { text: string; arrowLine: number; op: string }[] {
+  const rules: { text: string; arrowLine: number; op: string }[] = [];
+  let i = 0, line = 0;
+  const n = input.length;
+
+  while (i < n) {
+    // Skip whitespace / newlines / comments at top level too
+    if (input[i] === '#') {
+      while (i < n && input[i] !== '\n') i++;
+      continue;
+    }
+    if (input[i] === '\n') { line++; i++; continue; }
+    if (input[i] !== '{') { i++; continue; }
+
+    const first = findMatchingBrace(input, i, line);
+    if (first.end === -1) break;
+    let p = first.end + 1, pLine = first.endLine;
+    while (p < n && /\s/.test(input[p])) { if (input[p] === '\n') pLine++; p++; }
+    const op = input.slice(p, p + 2);
+    if (op !== '=>' && op !== '<=') { i = first.end + 1; line = first.endLine; continue; }
+    const arrowLine = pLine;
+    p += 2;
+    while (p < n && /\s/.test(input[p])) { if (input[p] === '\n') pLine++; p++; }
+    if (input[p] !== '{') { i = first.end + 1; line = first.endLine; continue; }
+
+    const second = findMatchingBrace(input, p, pLine);
+    if (second.end === -1) break;
+    let r = second.end + 1;
+    let rLine = second.endLine;
+    while (r < n && /\s/.test(input[r])) { if (input[r] === '\n') rLine++; r++; }
+    if (input[r] !== '.') { i = second.end + 1; line = second.endLine; continue; }
+
+    rules.push({ text: input.slice(i, r + 1), arrowLine, op });
+    i = r + 1; line = rLine;
+  }
+  return rules;
+}
+
+// Count how many times each rule fired: pe:rule N -> idx N-1
+function countRuleUses(closure: string, rulesCount: number): Map<number, number> {
+  const counts = new Map<number, number>();
+  for (const m of closure.matchAll(/pe:rule\s+(\d+)/g)) {
+    const n = parseInt(m[1], 10);
+    if (n >= 1 && n <= rulesCount) {
+      const idx = n - 1;
+      counts.set(idx, (counts.get(idx) || 0) + 1);
+    }
+  }
+  return counts;
+}
+
 const CUSTOM_ID = '__custom__';
 const CUSTOM_EXAMPLE = {
   id: CUSTOM_ID,
@@ -16,7 +112,7 @@ const CUSTOM_EXAMPLE = {
   sparqlQuery: '',
 };
 
-export default function N3EyelingCM() {
+export default function N3EyelingCMD() {
   const defaultEx = EXAMPLES.find(e => e.id === 'socrates-hello') || EXAMPLES[0];
   const [activeId, setActiveId] = useState(defaultEx.id);
   const [input, setInput] = useState(defaultEx.n3);
@@ -24,7 +120,7 @@ export default function N3EyelingCM() {
   const [timeMs, setTimeMs] = useState<number | null>(null);
   const [status, setStatus] = useState('Ready. Click Apply rules.');
   const [error, setError] = useState('');
-  const [firedRules, setFiredRules] = useState<Set<number>>(new Set());
+  const [firedCounts, setFiredCounts] = useState<Map<number, number>>(new Map());
 
   const active = activeId === CUSTOM_ID
     ? CUSTOM_EXAMPLE
@@ -33,6 +129,7 @@ export default function N3EyelingCM() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const cmRef = useRef<any>(null);
   const isProgrammatic = useRef(false);
+  const [showFullProof, setShowFullProof] = useState(false);
 
   // 1. Init CodeMirror once
   useEffect(() => {
@@ -72,7 +169,7 @@ export default function N3EyelingCM() {
   	// Only if site has no explicit theme, fall back to OS mode
   	return window.matchMedia('(prefers-color-scheme: dark)').matches;
 	}
-	
+
       function applyCmTheme() {
         if (cm) cm.setOption('theme', isDark() ? 'material-darker' : 'eclipse');
       }
@@ -104,37 +201,8 @@ export default function N3EyelingCM() {
       cm.setValue(input);
       isProgrammatic.current = false;
     }
-    cm.clearGutter('my-gutter');
-    const lines = input.split('\n');
-    lines.forEach((line: string, i: number) => {
-      if (!line.includes('=>')) return;
-      const ruleIdx = lines.slice(0, i).filter(l => l.includes('=>')).length;
-      const m = document.createElement('div');
-      m.className = firedRules.has(ruleIdx) ? 'my-dot-fired' : 'my-dot';
-      m.textContent = '●';
-      m.title = firedRules.has(ruleIdx) ? `FIRED: ${line.trim()}` : `Not fired: ${line.trim()}`;
-      cm.setGutterMarker(i, 'my-gutter', m);
-    });
-  }, [input, firedRules]);
-
-  // Loading a shared link
-  useEffect(() => {
-    const gistId = location.hash.match(/#gist=(.+)/)?.[1];
-    if (gistId) {
-      fetch(`https://api.github.com/gists/${gistId}`)
-        .then(r => r.json())
-        .then(d => { if (d.files?.['formula.n3']?.content) setInput(d.files['formula.n3'].content); });
-      return;
-    }
-    const codeMatch = location.hash.match(/#code=(.+)/);
-    if (codeMatch) {
-      try {
-        const binary = atob(codeMatch[1].replaceAll('-', '+').replaceAll('_', '/'));
-	const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
-	setInput(new TextDecoder().decode(bytes));
-      } catch {}
-    }
-  }, []);
+    renderDots(cm, parseRules(input), firedCounts);
+    }, [input, firedCounts]);
 
   function pick(id: string) {
     if (id === CUSTOM_ID) {
@@ -143,7 +211,8 @@ export default function N3EyelingCM() {
       setOutput('');
       setError('');
       setStatus('Ready - paste your data');
-      setFiredRules(new Set());
+      setTimeMs(null);
+      setFiredCounts(new Map());
       return;
     }
     const ex = EXAMPLES.find(e => e.id === id);
@@ -153,60 +222,115 @@ export default function N3EyelingCM() {
     setOutput('');
     setError('');
     setStatus('Ready. Click Apply rules.');
-    setFiredRules(new Set());
+    setTimeMs(null);
+    setFiredCounts(new Map());
   }
 
   async function run() {
     setError(''); setStatus('Reasoning...');
     const start = performance.now();
     try {
+      const rules = parseRules(input);
       const mod: any = await import('eyeling/browser');
       const fn = mod.reasonStream || mod.reason || mod.default?.reasonStream;
-      if (!fn) throw new Error('eyeling/browser has no reasonStream: ' + Object.keys(mod).join(', '));
-      const result: any = fn(input, { proof: false });
-      const resolved = result && typeof result.then === 'function' ? await result : result;
-      const text = resolved?.closureN3 || resolved?.output || resolved?.n3 || (typeof resolved === 'string' ? resolved : '');
-      if (!text) {
-        setOutput('# Eyeling returned empty output.\n# Your rules may not have fired - check variable names match.');
-      } else { setOutput(text); }
+      if (!fn) throw new Error('eyeling/browser has no reasonStream');
 
-      const ruleBlocks = input.match(/\{[^}]*\}\s*=>\s*\{[^}]*\}\s*\./g) || [];
-      let dataOnly = input;
-      for (const block of ruleBlocks) {
-        dataOnly = dataOnly.replace(block, '');
-      }
-      const dataLines = dataOnly.split('\n').map(l => l.trim()).filter(Boolean);
-      const outputLines = text.split('\n').map((l: string) => l.trim()).filter(Boolean);
-      const allLines = [...dataLines, ...outputLines];
-      const fired = new Set<number>();
-      ruleBlocks.forEach((rule, ruleIdx) => {
-        const antecedent = rule.split('=>')[0] || '';
-        const patterns = antecedent.replace(/[{}]/g, '').split('.').map(s => s.trim()).filter(Boolean);
-        const matches = patterns.every((pat) => {
-          const bracket = pat.match(/\[(.*?)\]/);
-          if (bracket) {
-            const inner = bracket[1].trim().split(/\s+/);
-            const pred = inner[0];
-            const obj = inner[1];
-            return allLines.some(l => l.includes(pred) && l.includes(obj));
-          }
-          const parts = pat.split(/\s+/);
-          if (parts.length < 3) return false;
-          const [, pred, obj] = parts;
-          if (pred === 'a') {
-            return allLines.some(l => l.includes(` a ${obj}`));
-          }
-          return allLines.some(l => l.includes(`${pred} ${obj}`));
-        });
-        if (matches) fired.add(ruleIdx);
-      });
-      setFiredRules(fired);
+      const result: any = fn(input, { proof: true });
+      const resolved = result && typeof result.then === 'function' ? await result : result;
+      const text = resolved?.closureN3 || resolved?.output || resolved?.n3 || '';
+      setOutput(text || '# Eyeling returned empty output.');
+
+      // Dots — one call, does everything
+      const counts = hintDots(resolved?.closureN3 || '', rules);
+
       setTimeMs(performance.now() - start);
-      setStatus(`Done. ${fired.size} / ${ruleBlocks.length} rules fired.`);
+      setStatus(`Done. ${counts.size} / ${rules.length} rules used in proof.`);
     } catch (e: any) {
       setError(e.message || String(e));
       setStatus('Failed.');
     }
+  }
+
+  async function inspectProof() {
+    setError(''); setStatus('Inspecting proof format...');
+    try {
+      const mod: any = await import('eyeling/browser');
+      const fn = mod.reasonStream || mod.reason || mod.default?.reasonStream;
+      const result: any = fn(input, { proof: true });
+      const resolved = result && typeof result.then === 'function' ? await result : result;
+
+      const closure: string = resolved?.closureN3 || '';
+      const rules = parseRules(input);
+      const counts = countRuleUses(closure, rules.length);
+
+      // This triggers useEffect [input, firedCounts] -> renderDots()
+      setFiredCounts(counts);
+
+      // All pe:rule lines in closure
+      const peLines = closure.match(/pe:rule.*$/gm) || [];
+
+      // Derived triples (non-proof lines) — first 20 as sample
+      const derivedLines = closure
+        .split('\n')
+        .filter(l => l.trim() && !l.includes('pe:') && !l.trim().startsWith('#'))
+        .slice(0, 20);
+
+      // Per-rule report
+      const perRule = rules.map((r, idx) => {
+        const c = counts.get(idx) || 0;
+        const status = c > 0 ? `✅ FIRED ${c}x` : `⚪ NOT FIRED`;
+        return `Rule ${idx + 1} | op=${r.op} | line ${r.arrowLine + 1} | ${status}\n` +
+               `  ${r.text.slice(0, 120).replace(/\n/g, ' ')}`;
+      }).join('\n');
+
+      // Which pe:rule values exist in closure at all
+      const peValues = [...new Set(peLines.map(l => l.match(/pe:rule\s+(\d+)/)?.[1]).filter(Boolean))];
+
+      setOutput(
+        `=== PROOF SUMMARY ===\n` +
+        `Closure length: ${closure.length} chars | ${closure.split('\n').length} lines\n` +
+        `RULES IN FILE: ${rules.length}\n` +
+        `RULES FIRED: ${counts.size} / ${rules.length}\n` +
+        `TOTAL pe:rule HITS: ${peLines.length}\n` +
+        `DERIVED: ${resolved?.derived?.length ?? 'n/a'}\n` +
+        `pe:rule VALUES IN CLOSURE: ${peValues.join(', ') || '(none)'}\n` +
+        `\n=== PER-RULE ===\n${perRule}\n` +
+        `\n=== PE:RULE LINES (first 30) ===\n${peLines.slice(0, 30).join('\n')}` +
+        (peLines.length > 30 ? `\n... +${peLines.length - 30} more` : '') +
+        `\n\n=== SAMPLE DERIVED (first 20, no pe:) ===\n${derivedLines.join('\n') || '(none)'}` +
+        `\n\n=== FULL CLOSURE ===\n${closure}`
+      );
+      setShowFullProof(true);
+      setStatus('Check console + output panel');
+    } catch (e: any) {
+      setError(e.message || String(e));
+      setStatus('Failed.');
+      setFiredCounts(new Map());
+    }
+  }
+
+  function hintDots(closure: string, rules: { text: string; arrowLine: number; op: string }[]) {
+    const counts = countRuleUses(closure, rules.length);
+    setFiredCounts(counts);
+    return counts;
+  }
+
+  function renderDots(
+    cm: any,
+    rules: { text: string; arrowLine: number; op: string }[],
+    counts: Map<number, number>
+  ) {
+    cm.clearGutter('my-gutter');
+    rules.forEach((rule, idx) => {
+      const count = counts.get(idx) || 0;
+      const el = document.createElement('div');
+      el.className = count > 0 ? 'my-dot-fired' : 'my-dot';
+      el.textContent = '●';
+      el.title = count > 0
+        ? `Rule ${idx + 1} (${rule.op}) — used ${count}x in proof`
+        : `Rule ${idx + 1} (${rule.op}) — not used in proof`;
+      cm.setGutterMarker(rule.arrowLine, 'my-gutter', el);
+    });
   }
 
   return (
@@ -234,7 +358,7 @@ export default function N3EyelingCM() {
           className="n3-main-textarea"
           onChange={(e) => {
             setInput(e.target.value);
-            setFiredRules(new Set());
+            setFiredCounts(new Map());
             setOutput('');
             setStatus('Ready - paste your data');
           }}
@@ -242,12 +366,29 @@ export default function N3EyelingCM() {
       </label>
       <div className="n3-row">
         <button type="button" onClick={run} className="n3-btn-primary n3-btn-small">Apply rules</button>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 8 }}>
+            <input
+              type="checkbox"
+              checked={showFullProof}
+              onChange={(e) => setShowFullProof(e.target.checked)}
+            />
+            Proof
+        </label>
+        {showFullProof && (
+            <button type="button" onClick={inspectProof} className="n3-btn-primary n3-btn-small"> Summary</button>
+          )}
       </div>
-      <span>{status} {timeMs !== null && <>- <strong>{timeMs.toFixed(1)} ms</strong></>}</span>
+        <span>{status} {timeMs !== null && <>- <strong>{timeMs.toFixed(1)} ms</strong></>}</span>
       {error && <pre className="n3-error">{error}</pre>}
-      <label>
-        <pre className="n3-output-pre">{output || 'Click Apply rules.'}</pre>
-      </label>
+      <pre className="n3-output-pre">
+        {output ? (
+          showFullProof
+            ? output
+            : output.split('\n').slice(0, 6).join('\n')
+        ) : 'Click Apply rules.'}
+        {output.split('\n').length > 6 && !showFullProof &&
+          '\n... (truncated, proof continues — tick "Proof")'}
+      </pre>
     </div>
   );
 }
