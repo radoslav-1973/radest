@@ -1896,8 +1896,6 @@ dialog[open]:modal {
 
 /* ===== N3 Eyeling - design separated from functionality ===== */
 .n3-card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; background: #fff; color: #111; text-align: center; }
-.n3-group { margin: 6px 0 12px; text-align: center; }
-.n3-group-title { font-weight: 700; display: block; margin-bottom: 6px; }
 .n3-info-box { width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; margin-top: 12px; padding: 12px; border-radius: 8px; text-align: center; }
 .n3-bro-box { background: #fff7e6; color: #111; }
 .n3-go-box, .n3-go-inner { background: #eef6ff; color: #111; }
@@ -1910,19 +1908,6 @@ dialog[open]:modal {
 .n3-small { margin: 6px 0; font-size: 13px; }
 .n3-section-mt { margin-top: 12px; text-align: center; }
 .n3-btn-mt { margin-top: 6px; }
-
-/* Drop-down menu - replaces old button group */
-.n3-select {
-  width: 100%; max-width: 420px; margin-left: auto; margin-right: auto; display: block;
-  background: #fff; color: #111; border: 1px solid #111;
-  padding: 10px 12px; border-radius: 8px; cursor: pointer;
-  font-size: 15px; font-weight: 600; text-align: center;
-  color-scheme: light;
-}
-
-.n3-select option {
-  background: #fff; color: #111;
-}
 
 /* Buttons - action buttons only, not example picker */
 .n3-btn { background: #fff; color: #111; border: 1px solid #111; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
@@ -1953,8 +1938,8 @@ dialog[open]:modal {
 
 /* Center the dot inside its gutter */
 .my-dot {
-  font-size: 16px; line-height: 1; text-align: center; width: 100%;
-  padding-right: 4px; box-sizing: border-box;
+  font-size: 20px; line-height: 1; text-align: center; width: 100%;
+  box-sizing: border-box;
   position: relative;
   color: #cbd5e1; /* default = grey */
 }
@@ -2064,11 +2049,19 @@ dialog[open]:modal {
   transform: translateY(-130%) translateX(-60px);
 }
 
-/* Dots only - show, opacity changes */
+/* Ensure CodeMirror gutter allows tooltips to overflow outside the gutter column */
+.CodeMirror-gutters,
+.CodeMirror-gutter-wrapper {
+  overflow: visible !important;
+}
+
+/* Dots only - show on hover, focus, or mobile tap (.tooltip-open) */
 .my-dot[data-tooltip]:hover::after,
 .my-dot[data-tooltip]:focus::after,
+.my-dot[data-tooltip].tooltip-open::after,
 .my-dot-fired[data-tooltip]:hover::after,
-.my-dot-fired[data-tooltip]:focus::after {
+.my-dot-fired[data-tooltip]:focus::after,
+.my-dot-fired[data-tooltip].tooltip-open::after {
   opacity: 1;
 }
 
@@ -2076,7 +2069,7 @@ dialog[open]:modal {
   display: block;
   font-size: 15px;
   font-weight: 600;
-  margin-bottom: 6px;
+  padding: 6px;
 }
 
 hr {
@@ -2093,6 +2086,97 @@ hr {
 :root[data-theme='dark'] .n3-btn-primary { background: #1e7a3c; color: #eaffef; border-color: #1e7a3c; }
 :root[data-theme='dark'] .n3-output-pre { background: #222; color: #eee; }
 :root[data-theme='dark'] .n3-sparql-textarea { background: #222; color: #eee; }
-:root[data-theme='dark'] .n3-select { background: #222; color: #eee; border-color: #eee; }
-:root[data-theme='dark'] .n3-select option { background: #222; color: #eee; }
 :root[data-theme='dark'] .play-modal { background: #272822; color: #f8f8f2; color-scheme: dark; }
+
+/* New dropdown menu in order to control toggle light/dark on phones' OS */
+.n3-dropdown {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.n3-trigger {
+  width: 100%;
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+  padding: 10px 36px 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  position: relative;
+  user-select: none;
+}
+
+.n3-trigger::after {
+  content: "▾";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.n3-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px; /* Adjust height before scrolling appears */
+  overflow-y: auto;
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+  border-radius: 8px;
+  padding: 4px 0;
+  margin: 0;
+  list-style: none;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.n3-optgroup-label {
+  padding: 8px 12px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #666;
+  text-align: left;
+  user-select: none;
+}
+
+.n3-item {
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.n3-item:hover,
+.n3-item.selected {
+  background: #f0f0f0;
+}
+
+/* Dark theme overrides */
+:root[data-theme='dark'] .n3-trigger,
+:root[data-theme='dark'] .n3-menu {
+  background: #222;
+  color: #eee;
+  border-color: #eee;
+}
+
+:root[data-theme='dark'] .n3-optgroup-label {
+  color: #aaa;
+}
+
+:root[data-theme='dark'] .n3-item:hover,
+:root[data-theme='dark'] .n3-item.selected {
+  background: #333;
+}

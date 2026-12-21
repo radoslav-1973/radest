@@ -1,0 +1,27 @@
+---
+import AboutModal from './modals/AboutModal.astro';
+import CommentModal from './modals/CommentModal.astro';
+import VersionModal from './modals/VersionModal.astro';
+import PuzzleModal from './modals/PuzzleModal.astro';
+---
+<AboutModal />
+<CommentModal />
+<VersionModal />
+<PuzzleModal />
+
+<script>
+  document.querySelectorAll('[data-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const el = btn as HTMLElement;
+      const dialog = document.getElementById(el.dataset.open!) as HTMLDialogElement | null;
+      dialog?.showModal();
+    });
+  });
+
+  document.querySelectorAll('dialog').forEach((dlg) => {
+    dlg.addEventListener('close', () => {
+      const el = document.activeElement;
+      if (el && (el as HTMLElement).blur) (el as HTMLElement).blur();
+    });
+  });
+</script>

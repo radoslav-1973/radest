@@ -6,6 +6,8 @@ import 'codemirror/theme/eclipse.css';
 import 'codemirror/mode/turtle/turtle';
 import 'codemirror/addon/selection/active-line';
 
+import { CustomExampleSelect } from './CustomSelect';
+
 function findMatchingBrace(input: string, start: number, startLine: number): { end: number; endLine: number } {
   let depth = 0;
   let line = startLine;
@@ -204,6 +206,23 @@ export default function N3EyelingCMD() {
     renderDots(cm, parseRules(input), firedCounts);
     }, [input, firedCounts]);
 
+    // 3. Close mobile dot tooltips when tapping outside (runs once on mount)
+useEffect(() => {
+  const closeDotTooltips = () => {
+    document
+      .querySelectorAll('.tooltip-open')
+      .forEach((el) => el.classList.remove('tooltip-open'));
+  };
+  document.addEventListener('touchstart', closeDotTooltips);
+  document.addEventListener('click', closeDotTooltips);
+  return () => {
+    document.removeEventListener('touchstart', closeDotTooltips);
+    document.removeEventListener('click', closeDotTooltips);
+  };
+}, []);
+
+
+
   function pick(id: string) {
     if (id === CUSTOM_ID) {
       setActiveId(CUSTOM_ID);
@@ -316,40 +335,58 @@ export default function N3EyelingCMD() {
   }
 
   function renderDots(
-    cm: any,
-    rules: { text: string; arrowLine: number; op: string }[],
-    counts: Map<number, number>
-  ) {
-    cm.clearGutter('my-gutter');
-    rules.forEach((rule, idx) => {
-      const count = counts.get(idx) || 0;
-      const el = document.createElement('div');
-      el.className = count > 0 ? 'my-dot my-dot-fired' : 'my-dot';
-      el.textContent = '●';
-      // now: same as buttons - data-tooltip + focusable
-      el.setAttribute('tabindex', '0');
-      el.setAttribute('data-tooltip', count > 0
+  cm: any,
+  rules: { text: string; arrowLine: number; op: string }[],
+  counts: Map<number, number>
+) {
+  cm.clearGutter('my-gutter');
+  rules.forEach((rule, idx) => {
+    const count = counts.get(idx) || 0;
+    const el = document.createElement('div');
+    el.className = count > 0 ? 'my-dot my-dot-fired' : 'my-dot';
+    el.textContent = '●';
+    el.setAttribute('tabindex', '0');
+    el.setAttribute(
+      'data-tooltip',
+      count > 0
         ? `Rule ${idx + 1} (${rule.op}) — used ${count}x in proof`
-        : `Rule ${idx + 1} (${rule.op}) — not used in proof`);
-      cm.setGutterMarker(rule.arrowLine, 'my-gutter', el);
-    });
-  }
+        : `Rule ${idx + 1} (${rule.op}) — not used in proof`
+    );
 
+    // Prevent CodeMirror from stealing focus & toggle tooltip on mobile tap
+    const handleTap = (e: Event) => {
+      e.stopPropagation(); // Stops CodeMirror from focusing the editor
+      const wasOpen = el.classList.contains('tooltip-open');
+      // Close any other open dot tooltips first
+      document
+        .querySelectorAll('.tooltip-open')
+        .forEach((openEl) => openEl.classList.remove('tooltip-open'));
+      if (!wasOpen) {
+        el.classList.add('tooltip-open');
+      }
+    };
+
+    el.addEventListener('touchstart', handleTap, { passive: true });
+    el.addEventListener('click', handleTap);
+
+    cm.setGutterMarker(rule.arrowLine, 'my-gutter', el);
+  });
+}
   return (
     <div className="n3-card">
           <div className="n3-group">
-            <label className="n3-group-title" htmlFor="n3-example-select">Choose an example</label>
-            <select id="n3-example-select" className="n3-select" value={activeId} onChange={(e) => pick(e.target.value)}>
-              <option value={CUSTOM_ID}>Paste custom data...</option>
-              {GROUPS.map(group => (
-                <optgroup key={group} label={group}>
-                  {EXAMPLES.filter(e => e.group === group).map(ex => (
-                    <option key={ex.id} value={ex.id}>{ex.title}</option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          </div>
+  <label className="n3-group-title" htmlFor="n3-example-select">
+    Choose an example
+  </label>
+  <CustomExampleSelect
+    id="n3-example-select"
+    activeId={activeId}
+    customId={CUSTOM_ID}
+    groups={GROUPS}
+    examples={EXAMPLES}
+    onPick={pick}
+  />
+</div>
       <label className="n3-example-label" htmlFor="code-mirror">{active.description}</label>
       <textarea
           id="code-mirror"
