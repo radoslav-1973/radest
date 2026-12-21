@@ -113,7 +113,7 @@ const CUSTOM_EXAMPLE = {
 };
 
 export default function N3EyelingCMD() {
-  const defaultEx = EXAMPLES.find(e => e.id === 'socrates-hello') || EXAMPLES[0];
+  const defaultEx = EXAMPLES.find(e => e.id === 'Notation3') || EXAMPLES[0];
   const [activeId, setActiveId] = useState(defaultEx.id);
   const [input, setInput] = useState(defaultEx.n3);
   const [output, setOutput] = useState('');
@@ -324,34 +324,35 @@ export default function N3EyelingCMD() {
     rules.forEach((rule, idx) => {
       const count = counts.get(idx) || 0;
       const el = document.createElement('div');
-      el.className = count > 0 ? 'my-dot-fired' : 'my-dot';
+      el.className = count > 0 ? 'my-dot my-dot-fired' : 'my-dot';
       el.textContent = '●';
-      el.title = count > 0
+      // now: same as buttons - data-tooltip + focusable
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('data-tooltip', count > 0
         ? `Rule ${idx + 1} (${rule.op}) — used ${count}x in proof`
-        : `Rule ${idx + 1} (${rule.op}) — not used in proof`;
+        : `Rule ${idx + 1} (${rule.op}) — not used in proof`);
       cm.setGutterMarker(rule.arrowLine, 'my-gutter', el);
     });
   }
 
   return (
     <div className="n3-card">
-      <div className="n3-group">
-        <label className="n3-group-title" htmlFor="n3-example-select">Choose example</label>
-        <select id="n3-example-select" className="n3-select" value={activeId} onChange={(e) => pick(e.target.value)}>
-          <option value={CUSTOM_ID}>Paste custom data...</option>
-          {GROUPS.map(group => (
-            <optgroup key={group} label={group}>
-              {EXAMPLES.filter(e => e.group === group).map(ex => (
-                <option key={ex.id} value={ex.id}>{ex.title}</option>
+          <div className="n3-group">
+            <label className="n3-group-title" htmlFor="n3-example-select">Choose an example</label>
+            <select id="n3-example-select" className="n3-select" value={activeId} onChange={(e) => pick(e.target.value)}>
+              <option value={CUSTOM_ID}>Paste custom data...</option>
+              {GROUPS.map(group => (
+                <optgroup key={group} label={group}>
+                  {EXAMPLES.filter(e => e.group === group).map(ex => (
+                    <option key={ex.id} value={ex.id}>{ex.title}</option>
+                  ))}
+                </optgroup>
               ))}
-            </optgroup>
-          ))}
-        </select>
-      </div>
-      <p>{active.description}</p>
-
-      <label>
-        <textarea
+            </select>
+          </div>
+      <label className="n3-example-label" htmlFor="code-mirror">{active.description}</label>
+      <textarea
+          id="code-mirror"
           ref={textareaRef}
           defaultValue={input}
           rows={14}
@@ -363,7 +364,6 @@ export default function N3EyelingCMD() {
             setStatus('Ready - paste your data');
           }}
         />
-      </label>
       <div className="n3-row">
         <button type="button" onClick={run} className="n3-btn-primary n3-btn-small">Apply rules</button>
         <label style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 8 }}>

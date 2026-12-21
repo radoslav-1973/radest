@@ -1,6 +1,6 @@
 export type N3Example = {
   id: string;
-  group: 'Hello world' | 'Puzzles';
+  group: 'Real — Pragmatic' | 'Puzzles' | 'Hello world';
   title: string;
   description: string;
   n3: string;
@@ -8,41 +8,152 @@ export type N3Example = {
   sparqlQuery?: string;
 };
 
-export const GROUPS = ['Hello world', 'Puzzles'] as const;
+export const GROUPS = ['Real — Pragmatic', 'Puzzles', 'Hello world'] as const;
 
 export const EXAMPLES: N3Example[] = [
-  {
-    id: 'socrates-hello',
-    group: 'Hello world',
-    title: 'Hello world by Socrates',
-    description: 'Socrates: "I know that I know nothing"',
-    n3: `:Socrates :knowsThat [ :about :Socrates ; :knows :Nothing ] .
-# :Philosopher a :Smart .
-{ ?x a :Smart } => { ?x a :Philosopher } .
-{ ?x a :Wise } => { ?x a :Philosopher } .
-{ ?x :knowsThat [ :knows :Nothing ] } => { ?x a :Wise } .`,
-  },
-  {
-    id: 'philosophy',
-    group: 'Hello world',
-    title: 'Philosophy',
-    description: 'Hello world by Notation3',
-    n3: `@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-@prefix log: <http://www.w3.org/2000/10/swap/log#>.
-@prefix : <http://example.org/socrates#>.
 
-# facts
-:Socrates a :Human.
-:Human rdfs:subClassOf :Mortal.
+  {
+      id: 'Notation3',
+      group: 'Real — Pragmatic',
+      title: 'What is actually N3?',
+      description: 'Expressiveness of: N3, OWL-RL and OWL-DL',
+      n3: `# What is actually Notation3?
+# ===========================
+# Expressiveness of: N3, OWL-RL and OWL-DL
+# OWL-RL ⊂ N3 , OWL-RL ⊂ OWL-DL , N3 ⊄ OWL-DL , OWL-DL ⊄ N3
 
-# subclass rule
+# Facts
+# ------
+  :Socrates a :Philosopher .
+  :Socrates :age 105 .
+  :Archimedes a :Mathematician .
+  :Archimedes a :Physicist .
+  :Archimedes a :Astronomer .
+  :Archimedes a :Engineer .
+  :Mathematician rdfs:subClassOf :Person .
+  :Physicist rdfs:subClassOf :Person .
+  :Astronomer rdfs:subClassOf :Person .
+  :Engineer rdfs:subClassOf :Person .
+  :Philosopher rdfs:subClassOf :Person .
+
+# We can say:
+# -----------
+  :Person owl:unionOf ( :Mathematician :Physicist :Astronomer :Engineer :Philosopher ) .
+
+# Can we say:
+# -----------
+  :Philosopher owl:disjointWith :Engineer .
+# Yes, of course but it means we do not allow Archimedes to be as well as a Philosopher
+
+# We can use the same logic when compare expresevnes of different languages:
+  :OWL-RL rdfs:subClassOf :N3 .
+  :OWL-RL rdfs:subClassOf :OWL-DL .
+# Or in other words:
+# ------------------
+  :Shared owl:intersectionOf ( :N3 :OWL-DL ) .
+  :OWL-RL rdfs:subClassOf :Shared .
+
+# Facts about Languages:
+# ---------------------
+# OWL-RL is in both
+  :OWL-RL rdfs:subClassOf :N3 .
+  :OWL-RL rdfs:subClassOf :OWL-DL .
+
+# Or in other formula:
+# --------------------
+  :Shared owl:intersectionOf ( :N3 :OWL-DL ) .
+  :OWL-RL rdfs:subClassOf :Shared .
+# Shared OWL-RL means: lives inside it.
+# Just like :Archimedes who is at the same time mathematician and engineer.
+
+# 1. OWL-RL lives in both
+# =======================
+# Class Axiom - SubClassOf (cax-sco)
 {
-  ?S a ?A.
-  ?A rdfs:subClassOf ?B.
-  } => {
-  ?S a ?B.
-}.`,
-},
+  ?S a ?A .
+  ?A rdfs:subClassOf ?B .
+} => {
+  ?S a ?B .
+}.
+# → :Socrates a :Person .
+# → :Archimedes a :Person .
+# → :OWL-RL a :N3 .
+# → :OWL-RL a :OWL-DL .
+
+# (Class Axiom - Disjoint With) (cax-dw)
+{
+  ?C owl:disjointWith ?D .
+  ?X a ?C .
+  ?X a ?D .
+} => {
+  ?X a :Inconsistent .
+}.
+
+# Does that mean OWL-RL or Notation3 are inconsistent?
+# No at all, because we would NEVER define:
+# :N3 owl:disjointWith :OWL-DL .
+# Just like in the real world we would never define:
+# :Philosopher owl:disjointWith :Engineer .
+# :Philosopher owl:disjointWith :Mathematician .
+
+# 2. What can N3 do that OWL-DL cannot?
+# =====================================
+{
+  ?X a :Philosopher .
+  ?X :age ?A .
+  ?A math:greaterThan 100 .
+} => {
+  ?X a :OldPhilosopher .
+}.
+# Custom rule + builtin math. No OWL equivalent.
+
+# 3. OWL-DL only : hard / impossible in N3
+# N3 has no OR, no NOT, no EXISTS in the head.
+# ===========================================
+
+# 3a. OR — unionOf
+# -----------------
+# :Person owl:unionOf (...) means:
+# Person => Philosopher OR Mathematician OR Physicist OR Astronomer OR Engineer
+# Inclusive OR: at least one, can be more, can be all — Archimedes is 4 at once.
+# N3 can only do the easy direction:
+{ ?X a :Philosopher } => { ?X a :Person } .
+{ ?X a :Mathematician } => { ?X a :Person } .
+{ ?X a :Physicist } => { ?X a :Person } .
+{ ?X a :Astronomer } => { ?X a :Person } .
+{ ?X a :Engineer } => { ?X a :Person } .
+# The reverse — Person => ... OR ... — N3 cannot do.
+
+# 3b. NOT — complementOf
+# ----------------------
+:NonPhilosopher owl:complementOf :Philosopher .
+# Means: if you are NonPhilosopher, you are NOT a Philosopher.
+# N3 has no NOT in the head.
+
+# 3c. EXISTS — someValuesFrom
+# ---------------------------
+  :Person rdfs:subClassOf [ a owl:Restriction ;
+  owl:onProperty :teacher ;
+  owl:someValuesFrom :Person ] .
+# Means: every Person has SOME teacher who is a Person.
+# N3 cannot invent a new unknown parent in the head.
+
+# 3d. ONLY — allValuesFrom
+# ------------------------
+  :Philosopher rdfs:subClassOf [ a owl:Restriction ;
+  owl:onProperty :student ;
+  owl:allValuesFrom :Philosopher ] .
+# Means: all students of a Philosopher are Philosophers.
+# N3 has no ALL.
+
+# 3e. COUNTING — cardinality
+# --------------------------
+  :Person rdfs:subClassOf [ a owl:Restriction ;
+  owl:onProperty :teacher ;
+  owl:cardinality 2 ] .
+# Means: a Person has exactly 2 teachers.
+# N3 has no counting.`,
+  },
   {
     id: 'zebra',
     group: 'Puzzles',
@@ -89,6 +200,37 @@ export const EXAMPLES: N3Example[] = [
 {?A :sublist ?X} <=
 { (?C ?D) list:append ?A.
   (?E ?X) list:append ?C.
+}.`,
+  },
+  {
+    id: 'socrates-hello',
+    group: 'Hello world',
+    title: 'Hello world by Socrates',
+    description: 'Socrates: "I know that I know nothing"',
+    n3: `:Socrates :knowsThat [ :about :Socrates ; :knows :Nothing ] .
+# :Philosopher a :Smart .
+{ ?x a :Smart } => { ?x a :Philosopher } .
+{ ?x a :Wise } => { ?x a :Philosopher } .
+{ ?x :knowsThat [ :knows :Nothing ] } => { ?x a :Wise } .`,
+  },
+  {
+    id: 'philosophy',
+    group: 'Hello world',
+    title: 'Philosophy',
+    description: 'Hello world by Notation3',
+    n3: `@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix log: <http://www.w3.org/2000/10/swap/log#>.
+@prefix : <http://example.org/socrates#>.
+
+# facts
+:Socrates a :Human.
+:Human rdfs:subClassOf :Mortal.
+# subclass rule
+{
+  ?S a ?A.
+  ?A rdfs:subClassOf ?B.
+  } => {
+  ?S a ?B.
 }.`,
 },
 ];

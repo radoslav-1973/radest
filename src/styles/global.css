@@ -1732,7 +1732,7 @@ html[data-theme="dark"] {
 
 
 /* Ensure that the main container elements on the site do NOT extend beyond the screen */
-html, 
+html,
 body {
     max-width: 100vw !important;
     overflow-x: hidden !important; /* It completely stops any global scrolling of the page to the sides */
@@ -1740,7 +1740,7 @@ body {
 
 /* if the content is in the ‘main’ or ‘article’ section, ensure that these are covered too */
 
-main, 
+main,
 article {
     min-width: 0 !important; /* Allows flex/grid children to shrink below the size specified in the code */
     max-width: 100% !important;
@@ -1750,7 +1750,7 @@ article {
 pre.astro-code {
     position: relative !important;
     padding-top: 2.5rem !important; /* The button area */
-    
+
     /*  Isolating the scroll HERE and nowhere else */
     display: block !important;
     width: 100% !important;         /* It is only as wide as its parent */
@@ -1902,7 +1902,7 @@ dialog[open]:modal {
 .n3-bro-box { background: #fff7e6; color: #111; }
 .n3-go-box, .n3-go-inner { background: #eef6ff; color: #111; }
 .n3-go-inner { margin-top: 12px; padding: 12px; border-radius: 8px; }
-.n3-output-pre { background: #f6f6f6; color: #111; padding: 12px; overflow-x: auto; min-height: 120px; text-align: left; margin-left: auto; margin-right: auto; max-width: 900px; }
+.n3-output-pre { background: #f6f6f6; color: #111; padding: 12px; overflow-x: auto; overflow-y: auto; height: 220px; min-height: 220px; max-height: 220px; white-space: pre; text-align: left; margin-left: auto; margin-right: auto; max-width: 900px; }
 .n3-sparql-textarea { width: 100%; max-width: 900px; font-family: monospace; padding: 8px; margin-top: 6px; margin-left: auto; margin-right: auto; display: block; background: #fff; color: #111; text-align: left; }
 .n3-main-textarea { width: 100%; font-family: monospace; padding: 12px; }
 .n3-error { color: #b00020; white-space: pre-wrap; }
@@ -1917,6 +1917,11 @@ dialog[open]:modal {
   background: #fff; color: #111; border: 1px solid #111;
   padding: 10px 12px; border-radius: 8px; cursor: pointer;
   font-size: 15px; font-weight: 600; text-align: center;
+  color-scheme: light;
+}
+
+.n3-select option {
+  background: #fff; color: #111;
 }
 
 /* Buttons - action buttons only, not example picker */
@@ -1943,19 +1948,19 @@ dialog[open]:modal {
 .CodeMirror-activeline-gutter { background: rgba(59, 130, 246, 0.12) !important; color: #1d4ed8; font-weight: bold; }
 
 /* Make the dot gutter wider */
-.CodeMirror-gutters { padding-right: 4px; }
+.CodeMirror-gutters { padding-right: 2px; }
 .CodeMirror-gutter.my-gutter { width: 22px !important; min-width: 22px; }
 
 /* Center the dot inside its gutter */
 .my-dot {
-  color: #cbd5e1; /* grey = exists, did not fire */
-  font-size: 10px; line-height: 1; text-align: center; width: 100%;
-  padding-right: 6px; box-sizing: border-box;
+  font-size: 16px; line-height: 1; text-align: center; width: 100%;
+  padding-right: 4px; box-sizing: border-box;
+  position: relative;
+  color: #cbd5e1; /* default = grey */
 }
+
 .my-dot-fired {
   color: #dc2626; /* red = fired, explains the output */
-  font-size: 10px; line-height: 1; text-align: center; width: 100%;
-  padding-right: 6px; box-sizing: border-box;
 }
 
 .n3-btn-small {
@@ -2022,8 +2027,10 @@ dialog[open]:modal {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
-/* Tooltip — ABOVE the button */
-.play-btn[data-tooltip]::after {
+
+.play-btn[data-tooltip]::after,
+.my-dot[data-tooltip]::after,
+.my-dot-fired[data-tooltip]::after {
   content: attr(data-tooltip);
   position: absolute;
   bottom: calc(100% + 10px);
@@ -2041,15 +2048,41 @@ dialog[open]:modal {
   z-index: 200;
 }
 
+/* Buttons only - centered above */
 .play-btn[data-tooltip]:hover::after,
-.play-btn[data-tooltip]:focus-visible::after {
+.play-btn[data-tooltip]:focus::after {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
 
-.play-btn[data-tooltip]:hover::before,
-.play-btn[data-tooltip]:focus-visible::before {
+/* Dots only - base, above + pulled left */
+.my-dot[data-tooltip]::after,
+.my-dot-fired[data-tooltip]::after {
+  left: 32px;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-130%) translateX(-60px);
+}
+
+/* Dots only - show, opacity changes */
+.my-dot[data-tooltip]:hover::after,
+.my-dot[data-tooltip]:focus::after,
+.my-dot-fired[data-tooltip]:hover::after,
+.my-dot-fired[data-tooltip]:focus::after {
   opacity: 1;
+}
+
+.n3-example-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 16px 0;
 }
 
 /* Dark mode for N3 - uses data-theme only, like the rest of your site */
@@ -2061,6 +2094,5 @@ dialog[open]:modal {
 :root[data-theme='dark'] .n3-output-pre { background: #222; color: #eee; }
 :root[data-theme='dark'] .n3-sparql-textarea { background: #222; color: #eee; }
 :root[data-theme='dark'] .n3-select { background: #222; color: #eee; border-color: #eee; }
-:root[data-theme='dark'] .play-modal { background: #272822; color: #f8f8f2; }
-
-  
+:root[data-theme='dark'] .n3-select option { background: #222; color: #eee; }
+:root[data-theme='dark'] .play-modal { background: #272822; color: #f8f8f2; color-scheme: dark; }
