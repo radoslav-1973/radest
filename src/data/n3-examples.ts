@@ -17,13 +17,10 @@ export const EXAMPLES: N3Example[] = [
       group: 'Real — Pragmatic',
       title: 'What is actually N3?',
       description: 'Expressiveness of: N3, OWL-RL and OWL-DL',
-      n3: `# What is actually Notation3?
-# ===========================
-# Expressiveness of: N3, OWL-RL and OWL-DL
+      n3: `# Expressiveness of: N3, OWL-RL and OWL-DL
 # OWL-RL ⊂ N3 , OWL-RL ⊂ OWL-DL , N3 ⊄ OWL-DL , OWL-DL ⊄ N3
 
-# Facts
-# ------
+# Facts:
   :Socrates a :Philosopher .
   :Socrates :age 105 .
   :Archimedes a :Mathematician .
@@ -37,11 +34,9 @@ export const EXAMPLES: N3Example[] = [
   :Philosopher rdfs:subClassOf :Person .
 
 # We can say:
-# -----------
   :Person owl:unionOf ( :Mathematician :Physicist :Astronomer :Engineer :Philosopher ) .
 
-# Can we say:
-# -----------
+# Can we say?
   :Philosopher owl:disjointWith :Engineer .
 # Yes, of course but it means we do not allow Archimedes to be as well as a Philosopher
 
@@ -49,25 +44,21 @@ export const EXAMPLES: N3Example[] = [
   :OWL-RL rdfs:subClassOf :N3 .
   :OWL-RL rdfs:subClassOf :OWL-DL .
 # Or in other words:
-# ------------------
   :Shared owl:intersectionOf ( :N3 :OWL-DL ) .
   :OWL-RL rdfs:subClassOf :Shared .
 
 # Facts about Languages:
-# ---------------------
 # OWL-RL is in both
   :OWL-RL rdfs:subClassOf :N3 .
   :OWL-RL rdfs:subClassOf :OWL-DL .
 
 # Or in other formula:
-# --------------------
   :Shared owl:intersectionOf ( :N3 :OWL-DL ) .
   :OWL-RL rdfs:subClassOf :Shared .
 # Shared OWL-RL means: lives inside it.
 # Just like :Archimedes who is at the same time mathematician and engineer.
 
 # 1. OWL-RL lives in both
-# =======================
 # Class Axiom - SubClassOf (cax-sco)
 {
   ?S a ?A .
@@ -97,7 +88,6 @@ export const EXAMPLES: N3Example[] = [
 # :Philosopher owl:disjointWith :Mathematician .
 
 # 2. What can N3 do that OWL-DL cannot?
-# =====================================
 {
   ?X a :Philosopher .
   ?X :age ?A .
@@ -109,10 +99,7 @@ export const EXAMPLES: N3Example[] = [
 
 # 3. OWL-DL only : hard / impossible in N3
 # N3 has no OR, no NOT, no EXISTS in the head.
-# ===========================================
-
 # 3a. OR — unionOf
-# -----------------
 # :Person owl:unionOf (...) means:
 # Person => Philosopher OR Mathematician OR Physicist OR Astronomer OR Engineer
 # Inclusive OR: at least one, can be more, can be all — Archimedes is 4 at once.
@@ -125,13 +112,11 @@ export const EXAMPLES: N3Example[] = [
 # The reverse — Person => ... OR ... — N3 cannot do.
 
 # 3b. NOT — complementOf
-# ----------------------
 :NonPhilosopher owl:complementOf :Philosopher .
 # Means: if you are NonPhilosopher, you are NOT a Philosopher.
 # N3 has no NOT in the head.
 
 # 3c. EXISTS — someValuesFrom
-# ---------------------------
   :Person rdfs:subClassOf [ a owl:Restriction ;
   owl:onProperty :teacher ;
   owl:someValuesFrom :Person ] .
@@ -139,7 +124,6 @@ export const EXAMPLES: N3Example[] = [
 # N3 cannot invent a new unknown parent in the head.
 
 # 3d. ONLY — allValuesFrom
-# ------------------------
   :Philosopher rdfs:subClassOf [ a owl:Restriction ;
   owl:onProperty :student ;
   owl:allValuesFrom :Philosopher ] .
@@ -147,7 +131,6 @@ export const EXAMPLES: N3Example[] = [
 # N3 has no ALL.
 
 # 3e. COUNTING — cardinality
-# --------------------------
   :Person rdfs:subClassOf [ a owl:Restriction ;
   owl:onProperty :teacher ;
   owl:cardinality 2 ] .

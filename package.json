@@ -16,8 +16,8 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/mdx": "^8.2.0",
-    "@astrojs/react": "^7.1.10",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "^3.7.8",
     "@astrojs/svelte": "^9.1.7",
     "@fontsource/cormorant-garamond": "^5.3.1",
@@ -27,7 +27,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "astro-leaflet": "^1.12.0",
     "codemirror": "^5.65.21",
     "eyeling": "^2.35.32",
@@ -63,6 +63,7 @@
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.5"
     },
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   }
 }
